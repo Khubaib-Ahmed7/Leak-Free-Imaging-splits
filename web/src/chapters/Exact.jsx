@@ -29,11 +29,11 @@ function GroupingDemo() {
         <button className={`chip ${mode === "sort" ? "on" : ""}`} onClick={() => { setMode("sort"); setT(0); }}>Sort, then scan · O(n log n)</button>
       </div>
       <div className="small muted" style={{ marginBottom: 6 }}>12 images, letters = their pixel digests</div>
-      <div style={{ display: "flex", gap: 6, marginBottom: 18 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 18 }}>
         {KEYS.map((k, i) => <Token key={i} k={k} i={i} dim={mode === "hash" && i < t} />)}
       </div>
       {mode === "hash" ? (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 8 }}>
+        <div className="buckets">
           {Object.keys(COL).map((k) => (
             <div key={k} style={{ border: `1px solid ${buckets[k]?.length > 1 ? "var(--leak)" : "var(--line)"}`, borderRadius: 9, padding: 8, minHeight: 92 }}>
               <div className="tiny muted mono">bucket h={k}</div>
@@ -44,7 +44,7 @@ function GroupingDemo() {
         </div>
       ) : (
         <div>
-          <div style={{ display: "flex", gap: 6 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {sorted.map(([k, i], j) => {
               const same = (sorted[j - 1]?.[0] === k) || (sorted[j + 1]?.[0] === k);
               const scanned = j < t - 1;
@@ -104,7 +104,8 @@ return runs of length ≥ 2`} />
           where an algorithm can only compare keys or test polynomial signs. A hash table steps outside that model: it uses the key's bits as a
           <b> memory address</b> (indirect addressing). With a random hash function and a table of size Θ(n), each key collides with O(1) others
           in expectation, so n insertions cost O(n) <i>expected</i>. There is no contradiction: different model, and an expected rather than worst-case bound.</p>
-      </Proof>      {R && (
+      </Proof>
+      {R && (
         <Figure n="3.2" title="Measured: the asymptotically better algorithm is slower here"
           right={<Legend items={[{ label: `hash buckets (slope ${R.grouping_loglog_slopes.hash.slope.toFixed(2)})`, color: "#2a78d6", line: true },
             { label: `sort + scan (slope ${R.grouping_loglog_slopes.sort.slope.toFixed(2)})`, color: "#eb6834", line: true }]} />}

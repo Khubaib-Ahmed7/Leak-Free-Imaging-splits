@@ -133,7 +133,7 @@ export function HBars({ rows, max, fmtV = (v) => v, height = 26, animate = true,
   return (
     <div style={{ display: "grid", gap: 10 }}>
       {rows.map((r) => (
-        <div key={r.label} style={{ display: "grid", gridTemplateColumns: "230px 1fr 92px", gap: 12, alignItems: "center" }}>
+        <div key={r.label} className="hbar">
           <div style={{ fontSize: 14, fontWeight: 650 }}>{r.label}</div>
           <div style={{ height, background: "var(--soft)", borderRadius: 6, overflow: "hidden" }}>
             <div style={{ height: "100%", width: run ? `${Math.max(0.6, (r.value / m) * 100)}%` : 0, background: r.color, borderRadius: 6,

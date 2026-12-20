@@ -76,7 +76,7 @@ export function Grouping({ S }) {
           <button className="btn" onClick={() => setPlay((p) => !p)}>{play ? "❚❚" : "▶"}</button>
           <button className="btn" onClick={() => { setPlay(false); setK((x) => Math.min(U.edges.length, x + 1)); }}>step →</button></div>}
         source="src/leakfree/graph/unionfind.py (mirrored in web/src/lib/algo.js for this figure)">
-        <div ref={ref} style={{ display: "grid", gridTemplateColumns: "340px minmax(0,1fr)", gap: 24, alignItems: "start" }}>
+        <div ref={ref} className="uf-grid">
           <div>
             <div className="small muted" style={{ marginBottom: 4 }}>the duplicate graph (edges found so far: {k}/{U.edges.length})</div>
             <svg viewBox="0 0 320 300" style={{ width: "100%" }}>

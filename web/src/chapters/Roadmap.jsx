@@ -20,7 +20,7 @@ export function Roadmap() {
   return (
     <Chapter id="roadmap" n={12} kicker="What's next" title="The rest of the pipeline"
       lede="Chapters 3–10 are implemented, tested and measured. These stages complete the project; each one comes with its algorithm, analysis and experiment.">
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 14, marginTop: 24 }}>
+      <div className="cards">
         {PLANNED.map((p, i) => (
           <Reveal key={i} className="figure" style={{ margin: 0, padding: 18, transitionDelay: `${i * 60}ms` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
