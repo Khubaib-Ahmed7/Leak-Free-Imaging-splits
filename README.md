@@ -87,6 +87,13 @@ cd web && npm install && npm run dev # http://localhost:5173  (add ?static for n
 npm run build                        # static site in web/dist/
 ```
 
+**Two pages.** *How it works*: a visual-first walkthrough, with one animated figure and a one-line takeaway per step
+and the technical depth (pseudocode, complexity, proofs, benchmarks) in collapsible "Under the hood" drawers.
+*Test an image* (`#/test`): drop in one or more scans (or a sample, optionally mirrored, rotated, darkened, cropped),
+and the browser fingerprints it and searches all 7,023 dataset scans in all 8 orientations. Nothing is uploaded. The
+JavaScript port of pHash/dHash (including Pillow's fixed-point Lanczos resampling) is bit-identical to the Python
+pipeline on 192 test hashes. Shareable links: `#/test?sample=4&edit=mirror,darker`.
+
 Interactive parts that run live in the browser: the pHash stepper, the fingerprint comparator, the
 multi-index-hashing playground (flip bits, change m and r), the BK-tree pruning window, the threshold
 slider over the real sweep, a union-find walkthrough on real duplicate groups, and a PARTITION demo
