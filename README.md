@@ -71,9 +71,28 @@ Kaggle token: go to https://www.kaggle.com/settings, open API, and click "Create
 | `scripts/03_hash.py` | cache exact/dHash/pHash/D4 hashes for a dataset; `--verify-imagehash N` |
 | `scripts/08_bench.py e2` | E2 Hamming search benchmark, writes `results/E2_hamming.json` and figures (about 10 min) |
 | `scripts/09_make_demo_bundle.py` | offline demo bundle (uses Brain MRI if downloaded, otherwise synthetic) and `results/E4_hash_levels.json` |
+| `scripts/10_build_story.py` | full-dataset analysis + all data for the web app and the Streamlit story; writes `results/E7_brain_mri_contamination_preview.json` |
 | `scripts/02,04–07` | added in later milestones |
 
-## Demo
+## Web app (the main presentation)
+
+An explorable explanation in React (`web/`): 13 chapters that walk through the whole pipeline on the
+real Brain Tumor MRI dataset. Each stage has prose, an interactive figure, an algorithm card (problem,
+idea, pseudocode, complexity, guarantee, source file), a proof where relevant, and measured results
+with the file they came from.
+
+```bash
+python scripts/10_build_story.py     # computes all data -> web/public/data/story.json (needs the dataset)
+cd web && npm install && npm run dev # http://localhost:5173  (add ?static for no animations)
+npm run build                        # static site in web/dist/
+```
+
+Interactive parts that run live in the browser: the pHash stepper, the fingerprint comparator, the
+multi-index-hashing playground (flip bits, change m and r), the BK-tree pruning window, the threshold
+slider over the real sweep, a union-find walkthrough on real duplicate groups, and a PARTITION demo
+(greedy vs exact subset-sum DP).
+
+## Streamlit demo (secondary)
 
 ```bash
 python scripts/09_make_demo_bundle.py      # ~15 s, ~24 MB under artifacts/demo_bundle
