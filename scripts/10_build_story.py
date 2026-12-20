@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-"""Build the guided, animated story (app/static/story.html) from REAL computations.
+"""Compute every number and figure shown in the web app (web/public/data/) from REAL computations.
 
     python scripts/10_build_story.py                 # Brain MRI (official split), radius 4
     python scripts/10_build_story.py --radius 6
-    python scripts/10_build_story.py --dev           # synthetic data, only to test the frontend
+    python scripts/10_build_story.py --dev           # synthetic data, dry run: checks the pipeline, writes nothing
 
 Everything shown in the story is computed here: full-dataset hashes (cached), duplicate pairs
 (exact pixel hash ∪ pHash+D4 within the radius, found with multi-index hashing), union-find
@@ -30,7 +30,7 @@ from scipy.fft import dctn
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from leakfree.config import load_config, resolve_path, save_result  # noqa: E402
+from leakfree.config import load_config, resolve_path, save_result, utf8_console  # noqa: E402
 from leakfree.data.dataset import ImageDataset  # noqa: E402
 from leakfree.data.loaders import load_brain_mri  # noqa: E402
 from leakfree.data.planted import plant_duplicates  # noqa: E402
@@ -119,12 +119,12 @@ def cached_hashes(ds: ImageDataset, cfg, key: str) -> dict[str, np.ndarray]:
 
 # --------------------------------------------------------------------------- main
 def main() -> None:
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--radius", type=int, default=4, help="pHash (+D4) radius")
     ap.add_argument("--dhash-radius", type=int, default=4, help="dHash confirmation radius")
     ap.add_argument("--dev", action="store_true")
     ap.add_argument("--config", default=None)
-    ap.add_argument("--out", default=str(ROOT / "app" / "static" / "story.html"))
     args = ap.parse_args()
     cfg = load_config(args.config)
     rng = np.random.default_rng(cfg["seed"])
@@ -421,18 +421,9 @@ def main() -> None:
         wp.write_text(json.dumps(story, separators=(",", ":")))
         print(f"wrote {wp} ({wp.stat().st_size / 2**20:.1f} MB)")
 
-    # ---- assemble a single self-contained HTML file ----
-    sd = ROOT / "app" / "story"
-    html = (sd / "template.html").read_text()
-    html = html.replace("/*__CSS__*/", (sd / "story.css").read_text())
-    html = html.replace("/*__JS__*/", (sd / "story.js").read_text())
-    html = html.replace("/*__DATA__*/", json.dumps(story, separators=(",", ":")))
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html)
-    print(f"wrote {out} ({out.stat().st_size / 2**20:.1f} MB)")
-
-    if not args.dev:
+    if args.dev:
+        print(f"dev run OK: {len(json.dumps(story)) / 2**20:.1f} MB of story data computed on synthetic images; nothing written")
+    else:
         save_result("E7_brain_mri_contamination_preview", {
             "radius": R, "dhash_confirm_radius": args.dhash_radius, "provisional_radius": True,
             "phash_d4_candidates": n_candidates, "n": n, "pairs": int(len(pairs)), "groups": n_groups,
@@ -454,7 +445,7 @@ def _load_result(name: str) -> dict | None:
 
 def web_extras(ds, H, pairs, dist, kind, splits, lab, comp_sizes, cross_idx, base_i, oi, R, args, rng,
                rd, ra, rb, short_id, disp_id) -> dict:
-    """Everything the React explorable needs beyond the Streamlit story (all computed, none typed)."""
+    """Everything the React explorable needs beyond the shared story data (all computed, none typed)."""
     import time
 
     from leakfree.data.dataset import ImageDataset as _DS  # noqa: F401
