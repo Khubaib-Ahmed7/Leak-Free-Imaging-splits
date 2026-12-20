@@ -24,10 +24,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "default.yaml"
 
 
+def utf8_console() -> None:
+    """Print Unicode (≥, θ, →, …) on consoles whose default encoding cannot, e.g. Windows cp1252."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def load_config(path: str | Path | None = None) -> dict[str, Any]:
     """Load a YAML config (default: ``configs/default.yaml``)."""
     path = Path(path) if path is not None else DEFAULT_CONFIG
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     cfg["_config_path"] = str(path)
     return cfg
@@ -94,6 +101,6 @@ def save_result(
     }
     text = json.dumps(payload, indent=2)
     latest = results_dir / f"{name}.json"
-    latest.write_text(text)
-    (results_dir / f"{name}__{now.strftime('%Y%m%dT%H%M%SZ')}.json").write_text(text)
+    latest.write_text(text, encoding="utf-8")
+    (results_dir / f"{name}__{now.strftime('%Y%m%dT%H%M%SZ')}.json").write_text(text, encoding="utf-8")
     return latest
