@@ -1,0 +1,6850 @@
+{
+  "experiment": "E4_hash_levels",
+  "timestamp_utc": "2026-12-20T05:45:00+00:00",
+  "config_hash": "276f843c5795",
+  "config_path": "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/configs/default.yaml",
+  "seed": 1234,
+  "machine": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.8"
+  },
+  "metrics": {
+    "bundle_source": "synthetic",
+    "n": 1650,
+    "planted": 150,
+    "note": "hash levels only; embedding levels are added in Milestone 3",
+    "rows": [
+      {
+        "level": "exact",
+        "r": 0,
+        "pairs": 13,
+        "planted_pairs": 150,
+        "planted_recall": 0.08666666666666667,
+        "pairs_planted": 13,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 8,
+        "groups": 13,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 0,
+        "pairs": 59,
+        "planted_pairs": 150,
+        "planted_recall": 0.3333333333333333,
+        "pairs_planted": 50,
+        "pairs_not_planted": 9,
+        "precision_vs_planted": 0.847457627118644,
+        "cross_split_pairs": 36,
+        "groups": 52,
+        "largest_group": 4,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 7,
+            "recall": 0.5384615384615384
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 1,
+        "pairs": 84,
+        "planted_pairs": 150,
+        "planted_recall": 0.43333333333333335,
+        "pairs_planted": 65,
+        "pairs_not_planted": 19,
+        "precision_vs_planted": 0.7738095238095238,
+        "cross_split_pairs": 47,
+        "groups": 71,
+        "largest_group": 5,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 2,
+        "pairs": 144,
+        "planted_pairs": 150,
+        "planted_recall": 0.5066666666666667,
+        "pairs_planted": 76,
+        "pairs_not_planted": 68,
+        "precision_vs_planted": 0.5277777777777778,
+        "cross_split_pairs": 84,
+        "groups": 93,
+        "largest_group": 12,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 3,
+        "pairs": 253,
+        "planted_pairs": 150,
+        "planted_recall": 0.54,
+        "pairs_planted": 80,
+        "pairs_not_planted": 173,
+        "precision_vs_planted": 0.31620553359683795,
+        "cross_split_pairs": 144,
+        "groups": 100,
+        "largest_group": 25,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 4,
+            "recall": 0.3333333333333333
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 5,
+            "recall": 0.4166666666666667
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 4,
+        "pairs": 491,
+        "planted_pairs": 150,
+        "planted_recall": 0.5866666666666667,
+        "pairs_planted": 86,
+        "pairs_not_planted": 405,
+        "precision_vs_planted": 0.17515274949083504,
+        "cross_split_pairs": 258,
+        "groups": 112,
+        "largest_group": 77,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 5,
+        "pairs": 918,
+        "planted_pairs": 150,
+        "planted_recall": 0.62,
+        "pairs_planted": 90,
+        "pairs_not_planted": 828,
+        "precision_vs_planted": 0.09803921568627451,
+        "cross_split_pairs": 484,
+        "groups": 99,
+        "largest_group": 152,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 1,
+            "recall": 0.07692307692307693
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 6,
+        "pairs": 1617,
+        "planted_pairs": 150,
+        "planted_recall": 0.6666666666666666,
+        "pairs_planted": 95,
+        "pairs_not_planted": 1522,
+        "precision_vs_planted": 0.05875077303648732,
+        "cross_split_pairs": 862,
+        "groups": 94,
+        "largest_group": 451,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 1,
+            "recall": 0.07692307692307693
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 7,
+        "pairs": 2697,
+        "planted_pairs": 150,
+        "planted_recall": 0.72,
+        "pairs_planted": 98,
+        "pairs_not_planted": 2599,
+        "precision_vs_planted": 0.036336670374490176,
+        "cross_split_pairs": 1389,
+        "groups": 85,
+        "largest_group": 720,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 1,
+            "recall": 0.07692307692307693
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 4,
+            "recall": 0.3333333333333333
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 4,
+            "recall": 0.3333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 8,
+        "pairs": 4348,
+        "planted_pairs": 150,
+        "planted_recall": 0.8066666666666666,
+        "pairs_planted": 102,
+        "pairs_not_planted": 4246,
+        "precision_vs_planted": 0.023459061637534497,
+        "cross_split_pairs": 2200,
+        "groups": 69,
+        "largest_group": 923,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 4,
+            "recall": 0.3076923076923077
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 4,
+            "recall": 0.3333333333333333
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 9,
+        "pairs": 6811,
+        "planted_pairs": 150,
+        "planted_recall": 0.8466666666666667,
+        "pairs_planted": 102,
+        "pairs_not_planted": 6709,
+        "precision_vs_planted": 0.014975774482454853,
+        "cross_split_pairs": 3365,
+        "groups": 52,
+        "largest_group": 1107,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 6,
+            "recall": 0.46153846153846156
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 10,
+        "pairs": 10284,
+        "planted_pairs": 150,
+        "planted_recall": 0.8733333333333333,
+        "pairs_planted": 103,
+        "pairs_not_planted": 10181,
+        "precision_vs_planted": 0.010015558148580319,
+        "cross_split_pairs": 5106,
+        "groups": 30,
+        "largest_group": 1284,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 7,
+            "recall": 0.5384615384615384
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 11,
+        "pairs": 14893,
+        "planted_pairs": 150,
+        "planted_recall": 0.92,
+        "pairs_planted": 105,
+        "pairs_not_planted": 14788,
+        "precision_vs_planted": 0.007050292083529175,
+        "cross_split_pairs": 7368,
+        "groups": 22,
+        "largest_group": 1413,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 12,
+        "pairs": 20952,
+        "planted_pairs": 150,
+        "planted_recall": 0.9333333333333333,
+        "pairs_planted": 108,
+        "pairs_not_planted": 20844,
+        "precision_vs_planted": 0.005154639175257732,
+        "cross_split_pairs": 10300,
+        "groups": 13,
+        "largest_group": 1507,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 13,
+        "pairs": 28910,
+        "planted_pairs": 150,
+        "planted_recall": 0.9666666666666667,
+        "pairs_planted": 109,
+        "pairs_not_planted": 28801,
+        "precision_vs_planted": 0.0037703216879972326,
+        "cross_split_pairs": 14177,
+        "groups": 8,
+        "largest_group": 1570,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 14,
+        "pairs": 38833,
+        "planted_pairs": 150,
+        "planted_recall": 0.9666666666666667,
+        "pairs_planted": 111,
+        "pairs_not_planted": 38722,
+        "precision_vs_planted": 0.0028583936342801227,
+        "cross_split_pairs": 18972,
+        "groups": 3,
+        "largest_group": 1612,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 15,
+        "pairs": 51073,
+        "planted_pairs": 150,
+        "planted_recall": 0.9866666666666667,
+        "pairs_planted": 112,
+        "pairs_not_planted": 50961,
+        "precision_vs_planted": 0.0021929395179449023,
+        "cross_split_pairs": 24936,
+        "groups": 3,
+        "largest_group": 1625,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash",
+        "r": 16,
+        "pairs": 65561,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 114,
+        "pairs_not_planted": 65447,
+        "precision_vs_planted": 0.001738838638824911,
+        "cross_split_pairs": 31999,
+        "groups": 2,
+        "largest_group": 1638,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 0,
+        "pairs": 48,
+        "planted_pairs": 150,
+        "planted_recall": 0.32,
+        "pairs_planted": 48,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 29,
+        "groups": 48,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 6,
+            "recall": 0.46153846153846156
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 8,
+            "recall": 0.6153846153846154
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 1,
+        "pairs": 48,
+        "planted_pairs": 150,
+        "planted_recall": 0.32,
+        "pairs_planted": 48,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 29,
+        "groups": 48,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 6,
+            "recall": 0.46153846153846156
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 8,
+            "recall": 0.6153846153846154
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 2,
+        "pairs": 65,
+        "planted_pairs": 150,
+        "planted_recall": 0.43333333333333335,
+        "pairs_planted": 65,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 37,
+        "groups": 65,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 3,
+        "pairs": 65,
+        "planted_pairs": 150,
+        "planted_recall": 0.43333333333333335,
+        "pairs_planted": 65,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 37,
+        "groups": 65,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 4,
+        "pairs": 71,
+        "planted_pairs": 150,
+        "planted_recall": 0.47333333333333333,
+        "pairs_planted": 71,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 38,
+        "groups": 71,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 5,
+        "pairs": 71,
+        "planted_pairs": 150,
+        "planted_recall": 0.47333333333333333,
+        "pairs_planted": 71,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 38,
+        "groups": 71,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 6,
+        "pairs": 77,
+        "planted_pairs": 150,
+        "planted_recall": 0.5,
+        "pairs_planted": 75,
+        "pairs_not_planted": 2,
+        "precision_vs_planted": 0.974025974025974,
+        "cross_split_pairs": 42,
+        "groups": 76,
+        "largest_group": 3,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 7,
+        "pairs": 77,
+        "planted_pairs": 150,
+        "planted_recall": 0.5,
+        "pairs_planted": 75,
+        "pairs_not_planted": 2,
+        "precision_vs_planted": 0.974025974025974,
+        "cross_split_pairs": 42,
+        "groups": 76,
+        "largest_group": 3,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 8,
+        "pairs": 97,
+        "planted_pairs": 150,
+        "planted_recall": 0.5133333333333333,
+        "pairs_planted": 77,
+        "pairs_not_planted": 20,
+        "precision_vs_planted": 0.7938144329896907,
+        "cross_split_pairs": 53,
+        "groups": 91,
+        "largest_group": 4,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 9,
+        "pairs": 97,
+        "planted_pairs": 150,
+        "planted_recall": 0.5133333333333333,
+        "pairs_planted": 77,
+        "pairs_not_planted": 20,
+        "precision_vs_planted": 0.7938144329896907,
+        "cross_split_pairs": 53,
+        "groups": 91,
+        "largest_group": 4,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 10,
+        "pairs": 190,
+        "planted_pairs": 150,
+        "planted_recall": 0.6,
+        "pairs_planted": 89,
+        "pairs_not_planted": 101,
+        "precision_vs_planted": 0.46842105263157896,
+        "cross_split_pairs": 89,
+        "groups": 134,
+        "largest_group": 7,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 11,
+        "pairs": 190,
+        "planted_pairs": 150,
+        "planted_recall": 0.6,
+        "pairs_planted": 89,
+        "pairs_not_planted": 101,
+        "precision_vs_planted": 0.46842105263157896,
+        "cross_split_pairs": 89,
+        "groups": 134,
+        "largest_group": 7,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 12,
+        "pairs": 377,
+        "planted_pairs": 150,
+        "planted_recall": 0.62,
+        "pairs_planted": 92,
+        "pairs_not_planted": 285,
+        "precision_vs_planted": 0.2440318302387268,
+        "cross_split_pairs": 174,
+        "groups": 173,
+        "largest_group": 19,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 13,
+        "pairs": 377,
+        "planted_pairs": 150,
+        "planted_recall": 0.62,
+        "pairs_planted": 92,
+        "pairs_not_planted": 285,
+        "precision_vs_planted": 0.2440318302387268,
+        "cross_split_pairs": 174,
+        "groups": 173,
+        "largest_group": 19,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 14,
+        "pairs": 924,
+        "planted_pairs": 150,
+        "planted_recall": 0.68,
+        "pairs_planted": 95,
+        "pairs_not_planted": 829,
+        "precision_vs_planted": 0.10281385281385282,
+        "cross_split_pairs": 441,
+        "groups": 157,
+        "largest_group": 334,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 2,
+            "recall": 0.15384615384615385
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 15,
+        "pairs": 924,
+        "planted_pairs": 150,
+        "planted_recall": 0.68,
+        "pairs_planted": 95,
+        "pairs_not_planted": 829,
+        "precision_vs_planted": 0.10281385281385282,
+        "cross_split_pairs": 441,
+        "groups": 157,
+        "largest_group": 334,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 2,
+            "recall": 0.15384615384615385
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash",
+        "r": 16,
+        "pairs": 2446,
+        "planted_pairs": 150,
+        "planted_recall": 0.8066666666666666,
+        "pairs_planted": 98,
+        "pairs_not_planted": 2348,
+        "precision_vs_planted": 0.04006541291905151,
+        "cross_split_pairs": 1176,
+        "groups": 64,
+        "largest_group": 1144,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 7,
+            "recall": 0.5384615384615384
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 0,
+        "pairs": 126,
+        "planted_pairs": 150,
+        "planted_recall": 0.58,
+        "pairs_planted": 87,
+        "pairs_not_planted": 39,
+        "precision_vs_planted": 0.6904761904761905,
+        "cross_split_pairs": 66,
+        "groups": 103,
+        "largest_group": 5,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 7,
+            "recall": 0.5384615384615384
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 1,
+        "pairs": 282,
+        "planted_pairs": 150,
+        "planted_recall": 0.6933333333333334,
+        "pairs_planted": 102,
+        "pairs_not_planted": 180,
+        "precision_vs_planted": 0.3617021276595745,
+        "cross_split_pairs": 145,
+        "groups": 127,
+        "largest_group": 26,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 2,
+        "pairs": 747,
+        "planted_pairs": 150,
+        "planted_recall": 0.78,
+        "pairs_planted": 113,
+        "pairs_not_planted": 634,
+        "precision_vs_planted": 0.15127175368139223,
+        "cross_split_pairs": 389,
+        "groups": 125,
+        "largest_group": 272,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 4,
+            "recall": 0.3333333333333333
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 5,
+            "recall": 0.4166666666666667
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 3,
+        "pairs": 1753,
+        "planted_pairs": 150,
+        "planted_recall": 0.7933333333333333,
+        "pairs_planted": 117,
+        "pairs_not_planted": 1636,
+        "precision_vs_planted": 0.06674272675413577,
+        "cross_split_pairs": 895,
+        "groups": 94,
+        "largest_group": 546,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 4,
+            "recall": 0.3333333333333333
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 4,
+        "pairs": 3906,
+        "planted_pairs": 150,
+        "planted_recall": 0.8466666666666667,
+        "pairs_planted": 123,
+        "pairs_not_planted": 3783,
+        "precision_vs_planted": 0.0314900153609831,
+        "cross_split_pairs": 1974,
+        "groups": 78,
+        "largest_group": 826,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 5,
+        "pairs": 7791,
+        "planted_pairs": 150,
+        "planted_recall": 0.92,
+        "pairs_planted": 127,
+        "pairs_not_planted": 7664,
+        "precision_vs_planted": 0.01630085996662816,
+        "cross_split_pairs": 3895,
+        "groups": 49,
+        "largest_group": 1096,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 6,
+        "pairs": 14174,
+        "planted_pairs": 150,
+        "planted_recall": 0.96,
+        "pairs_planted": 131,
+        "pairs_not_planted": 14043,
+        "precision_vs_planted": 0.00924227458727247,
+        "cross_split_pairs": 7089,
+        "groups": 26,
+        "largest_group": 1311,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 7,
+        "pairs": 24138,
+        "planted_pairs": 150,
+        "planted_recall": 0.98,
+        "pairs_planted": 135,
+        "pairs_not_planted": 24003,
+        "precision_vs_planted": 0.005592841163310962,
+        "cross_split_pairs": 11996,
+        "groups": 14,
+        "largest_group": 1460,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 8,
+        "pairs": 38689,
+        "planted_pairs": 150,
+        "planted_recall": 0.9866666666666667,
+        "pairs_planted": 140,
+        "pairs_not_planted": 38549,
+        "precision_vs_planted": 0.0036185996019540436,
+        "cross_split_pairs": 19023,
+        "groups": 7,
+        "largest_group": 1553,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 9,
+        "pairs": 58824,
+        "planted_pairs": 150,
+        "planted_recall": 0.9933333333333333,
+        "pairs_planted": 140,
+        "pairs_not_planted": 58684,
+        "precision_vs_planted": 0.0023799809601523186,
+        "cross_split_pairs": 28684,
+        "groups": 5,
+        "largest_group": 1596,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 10,
+        "pairs": 86040,
+        "planted_pairs": 150,
+        "planted_recall": 0.9933333333333333,
+        "pairs_planted": 141,
+        "pairs_not_planted": 85899,
+        "precision_vs_planted": 0.0016387726638772665,
+        "cross_split_pairs": 41897,
+        "groups": 3,
+        "largest_group": 1622,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 11,
+        "pairs": 121542,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 143,
+        "pairs_not_planted": 121399,
+        "precision_vs_planted": 0.001176548024551184,
+        "cross_split_pairs": 59076,
+        "groups": 2,
+        "largest_group": 1635,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 12,
+        "pairs": 165122,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 143,
+        "pairs_not_planted": 164979,
+        "precision_vs_planted": 0.0008660263320453967,
+        "cross_split_pairs": 80288,
+        "groups": 2,
+        "largest_group": 1643,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 13,
+        "pairs": 217769,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 144,
+        "pairs_not_planted": 217625,
+        "precision_vs_planted": 0.000661251142265428,
+        "cross_split_pairs": 105831,
+        "groups": 2,
+        "largest_group": 1646,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 14,
+        "pairs": 279379,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 146,
+        "pairs_not_planted": 279233,
+        "precision_vs_planted": 0.0005225875960612644,
+        "cross_split_pairs": 135645,
+        "groups": 1,
+        "largest_group": 1650,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 15,
+        "pairs": 349414,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 147,
+        "pairs_not_planted": 349267,
+        "precision_vs_planted": 0.0004207043793322534,
+        "cross_split_pairs": 169344,
+        "groups": 1,
+        "largest_group": 1650,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "dhash_d4",
+        "r": 16,
+        "pairs": 427243,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 149,
+        "pairs_not_planted": 427094,
+        "precision_vs_planted": 0.0003487476681888293,
+        "cross_split_pairs": 207011,
+        "groups": 1,
+        "largest_group": 1650,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 0,
+        "pairs": 85,
+        "planted_pairs": 150,
+        "planted_recall": 0.5666666666666667,
+        "pairs_planted": 85,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 48,
+        "groups": 85,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 6,
+            "recall": 0.46153846153846156
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 8,
+            "recall": 0.6153846153846154
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 1,
+        "pairs": 85,
+        "planted_pairs": 150,
+        "planted_recall": 0.5666666666666667,
+        "pairs_planted": 85,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 48,
+        "groups": 85,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 6,
+            "recall": 0.46153846153846156
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 8,
+            "recall": 0.6153846153846154
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 9,
+            "recall": 0.6923076923076923
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 2,
+        "pairs": 102,
+        "planted_pairs": 150,
+        "planted_recall": 0.68,
+        "pairs_planted": 102,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 56,
+        "groups": 102,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 3,
+        "pairs": 102,
+        "planted_pairs": 150,
+        "planted_recall": 0.68,
+        "pairs_planted": 102,
+        "pairs_not_planted": 0,
+        "precision_vs_planted": 1.0,
+        "cross_split_pairs": 56,
+        "groups": 102,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 4,
+        "pairs": 110,
+        "planted_pairs": 150,
+        "planted_recall": 0.72,
+        "pairs_planted": 108,
+        "pairs_not_planted": 2,
+        "precision_vs_planted": 0.9818181818181818,
+        "cross_split_pairs": 58,
+        "groups": 110,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 5,
+        "pairs": 110,
+        "planted_pairs": 150,
+        "planted_recall": 0.72,
+        "pairs_planted": 108,
+        "pairs_not_planted": 2,
+        "precision_vs_planted": 0.9818181818181818,
+        "cross_split_pairs": 58,
+        "groups": 110,
+        "largest_group": 2,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 10,
+            "recall": 0.7692307692307693
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 7,
+            "recall": 0.5833333333333334
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 6,
+        "pairs": 140,
+        "planted_pairs": 150,
+        "planted_recall": 0.7466666666666667,
+        "pairs_planted": 112,
+        "pairs_not_planted": 28,
+        "precision_vs_planted": 0.8,
+        "cross_split_pairs": 74,
+        "groups": 121,
+        "largest_group": 5,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 7,
+        "pairs": 140,
+        "planted_pairs": 150,
+        "planted_recall": 0.7466666666666667,
+        "pairs_planted": 112,
+        "pairs_not_planted": 28,
+        "precision_vs_planted": 0.8,
+        "cross_split_pairs": 74,
+        "groups": 121,
+        "largest_group": 5,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 0,
+            "recall": 0.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 8,
+            "recall": 0.6666666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 8,
+        "pairs": 304,
+        "planted_pairs": 150,
+        "planted_recall": 0.7666666666666667,
+        "pairs_planted": 114,
+        "pairs_not_planted": 190,
+        "precision_vs_planted": 0.375,
+        "cross_split_pairs": 163,
+        "groups": 148,
+        "largest_group": 15,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 9,
+        "pairs": 304,
+        "planted_pairs": 150,
+        "planted_recall": 0.7666666666666667,
+        "pairs_planted": 114,
+        "pairs_not_planted": 190,
+        "precision_vs_planted": 0.375,
+        "cross_split_pairs": 163,
+        "groups": 148,
+        "largest_group": 15,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 11,
+            "recall": 0.8461538461538461
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 3,
+            "recall": 0.25
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 10,
+        "pairs": 961,
+        "planted_pairs": 150,
+        "planted_recall": 0.8533333333333334,
+        "pairs_planted": 126,
+        "pairs_not_planted": 835,
+        "precision_vs_planted": 0.13111342351716962,
+        "cross_split_pairs": 464,
+        "groups": 159,
+        "largest_group": 275,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 11,
+        "pairs": 961,
+        "planted_pairs": 150,
+        "planted_recall": 0.8533333333333334,
+        "pairs_planted": 126,
+        "pairs_not_planted": 835,
+        "precision_vs_planted": 0.13111342351716962,
+        "cross_split_pairs": 464,
+        "groups": 159,
+        "largest_group": 275,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 12,
+            "recall": 0.9230769230769231
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 1,
+            "recall": 0.08333333333333333
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 6,
+            "recall": 0.5
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 12,
+        "pairs": 2723,
+        "planted_pairs": 150,
+        "planted_recall": 0.9,
+        "pairs_planted": 130,
+        "pairs_not_planted": 2593,
+        "precision_vs_planted": 0.0477414616232097,
+        "cross_split_pairs": 1303,
+        "groups": 88,
+        "largest_group": 999,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 13,
+        "pairs": 2723,
+        "planted_pairs": 150,
+        "planted_recall": 0.9,
+        "pairs_planted": 130,
+        "pairs_not_planted": 2593,
+        "precision_vs_planted": 0.0477414616232097,
+        "cross_split_pairs": 1303,
+        "groups": 88,
+        "largest_group": 999,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 9,
+            "recall": 0.75
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 2,
+            "recall": 0.16666666666666666
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 10,
+            "recall": 0.8333333333333334
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 14,
+        "pairs": 7975,
+        "planted_pairs": 150,
+        "planted_recall": 0.9933333333333333,
+        "pairs_planted": 132,
+        "pairs_not_planted": 7843,
+        "precision_vs_planted": 0.016551724137931035,
+        "cross_split_pairs": 3779,
+        "groups": 11,
+        "largest_group": 1539,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 15,
+        "pairs": 7975,
+        "planted_pairs": 150,
+        "planted_recall": 0.9933333333333333,
+        "pairs_planted": 132,
+        "pairs_not_planted": 7843,
+        "precision_vs_planted": 0.016551724137931035,
+        "cross_split_pairs": 3779,
+        "groups": 11,
+        "largest_group": 1539,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 11,
+            "recall": 0.9166666666666666
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      },
+      {
+        "level": "phash_d4",
+        "r": 16,
+        "pairs": 22314,
+        "planted_pairs": 150,
+        "planted_recall": 1.0,
+        "pairs_planted": 135,
+        "pairs_not_planted": 22179,
+        "precision_vs_planted": 0.006050013444474321,
+        "cross_split_pairs": 10674,
+        "groups": 1,
+        "largest_group": 1650,
+        "per_family": [
+          {
+            "family": "exact",
+            "level": "L0",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "brightness_contrast",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_small",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "hflip",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "jpeg",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "noise",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "resize",
+            "level": "L1",
+            "planted": 13,
+            "found": 13,
+            "recall": 1.0
+          },
+          {
+            "family": "rot90",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "vflip",
+            "level": "L1",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "crop_large",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "elastic",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          },
+          {
+            "family": "rotate_small",
+            "level": "L2",
+            "planted": 12,
+            "found": 12,
+            "recall": 1.0
+          }
+        ]
+      }
+    ]
+  }
+}

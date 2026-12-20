@@ -1,0 +1,31 @@
+{
+  "experiment": "hash_vs_imagehash",
+  "timestamp_utc": "2026-12-20T06:04:31+00:00",
+  "config_hash": "276f843c5795",
+  "config_path": "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/configs/default.yaml",
+  "seed": 1234,
+  "machine": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.8"
+  },
+  "metrics": {
+    "dataset": "synthetic5000",
+    "images": 200,
+    "imagehash_version": "5.0.3",
+    "dhash": {
+      "identical": 200,
+      "max_bit_diff": 0,
+      "histogram": [
+        200
+      ]
+    },
+    "phash": {
+      "identical": 200,
+      "max_bit_diff": 0,
+      "histogram": [
+        200
+      ]
+    },
+    "conventions": "Same steps as imagehash 5.0.3 (PIL 'L' conversion, LANCZOS resize, row-major bits with the first bit as MSB, pHash median over the 8x8 block including DC). We use scipy.fft.dctn(norm=None) instead of the legacy scipy.fftpack.dct; both compute the unnormalised DCT-II, so bits can differ only when a coefficient is within rounding of the median."
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiment": "m1_smoke",
+  "timestamp_utc": "2026-12-20T01:02:00+00:00",
+  "config_hash": "276f843c5795",
+  "config_path": "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/configs/default.yaml",
+  "seed": 1234,
+  "machine": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.8"
+  },
+  "metrics": {
+    "n_original": 5000,
+    "n_planted": 100,
+    "n_total": 5100,
+    "dup_fraction": 0.0392156862745098,
+    "exact_groups": 9,
+    "hash_and_sort_identical": true,
+    "l0_planted": 9,
+    "l0_recall": 1.0,
+    "non_planted_exact_groups": 0,
+    "per_family_found_by_L0": {
+      "vflip": {
+        "level": "L1",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "rotate_small": {
+        "level": "L2",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "resize": {
+        "level": "L1",
+        "planted": 9,
+        "found_by_L0": 0
+      },
+      "exact": {
+        "level": "L0",
+        "planted": 9,
+        "found_by_L0": 9
+      },
+      "elastic": {
+        "level": "L2",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "crop_large": {
+        "level": "L2",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "rot90": {
+        "level": "L1",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "brightness_contrast": {
+        "level": "L1",
+        "planted": 9,
+        "found_by_L0": 0
+      },
+      "jpeg": {
+        "level": "L1",
+        "planted": 9,
+        "found_by_L0": 0
+      },
+      "crop_small": {
+        "level": "L1",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "hflip": {
+        "level": "L1",
+        "planted": 8,
+        "found_by_L0": 0
+      },
+      "noise": {
+        "level": "L1",
+        "planted": 8,
+        "found_by_L0": 0
+      }
+    },
+    "timing": {
+      "make_data": {
+        "wall_s": 4.255276249998133,
+        "peak_mb": 40.559696197509766,
+        "process_peak_rss_mb": 249.921875
+      },
+      "content_hash": {
+        "wall_s": 0.12686154201219324,
+        "peak_mb": 0.3756141662597656,
+        "process_peak_rss_mb": 250.28125
+      },
+      "group_by_hash": {
+        "wall_s": 0.012268499995116144,
+        "peak_mb": 0.9316997528076172,
+        "process_peak_rss_mb": 251.65625
+      },
+      "group_by_sort": {
+        "wall_s": 0.013157708002836443,
+        "peak_mb": 0.23551273345947266,
+        "process_peak_rss_mb": 251.703125
+      }
+    },
+    "grouping_scaling": [
+      {
+        "n": 10000,
+        "hash_s": 0.0038443750090664253,
+        "sort_s": 0.002885750000132248,
+        "groups": 100,
+        "identical_output": true
+      },
+      {
+        "n": 30000,
+        "hash_s": 0.01211333301034756,
+        "sort_s": 0.009352499997476116,
+        "groups": 295,
+        "identical_output": true
+      },
+      {
+        "n": 100000,
+        "hash_s": 0.07879833300830796,
+        "sort_s": 0.03528754199214745,
+        "groups": 986,
+        "identical_output": true
+      },
+      {
+        "n": 300000,
+        "hash_s": 0.2598640840005828,
+        "sort_s": 0.11747541700606234,
+        "groups": 2969,
+        "identical_output": true
+      },
+      {
+        "n": 1000000,
+        "hash_s": 0.9350793749908917,
+        "sort_s": 0.5155762089998461,
+        "groups": 9884,
+        "identical_output": true
+      }
+    ],
+    "grouping_loglog_slopes": {
+      "hash": {
+        "slope": 1.225779658547682,
+        "intercept": -16.877896235165323,
+        "r2": 0.9901835438780369
+      },
+      "sort": {
+        "slope": 1.1391140434310827,
+        "intercept": -16.44534072702966,
+        "r2": 0.9991995777637513
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+# LeakFree — single source of configuration.
+# Every script loads this file (or one passed via --config). Its hash is written into every
+# results/*.json so numbers can be traced back to the exact settings that produced them.
+
+seed: 1234
+
+paths:
+  raw: data/raw                 # downloaded datasets live here (gitignored)
+  artifacts: artifacts          # cached hashes / embeddings / edges / merge logs / splits
+  results: results              # one JSON per experiment run
+  figures: report/figures
+
+datasets:
+  brain_mri:
+    root: data/raw/brain_mri    # contains Training/ and Testing/ after unzip
+    kaggle_slug: masoudnickparvar/brain-tumor-mri-dataset
+  ham10000:
+    root: data/raw/ham10000     # contains HAM10000_metadata.csv + image folders
+    kaggle_slug: kmader/skin-cancer-mnist-ham10000
+  medmnist:
+    root: data/raw/medmnist     # *.npz files from zenodo
+    size: 64                    # 28 / 64 / 128 / 224
+    scaling: chestmnist         # scaling experiments (E11)
+    negative_controls: [dermamnist]   # null distribution for θ selection (pathmnist_64 is 1.07 GB)
+
+download:
+  max_mb_without_asking: 500
+
+planted:
+  rate: 0.01                    # fraction (see rate_kind)
+  rate_kind: copies             # "copies": m = round(rate·n); "dup_fraction": 2m/(n+m) = rate
+  copy_split: random            # "random" (by split frequencies, can leak) | "same" (same split as source)
+  strength: 1.0                 # multiplies the magnitude ranges of every transform family
+  families:                     # which transform families to sample from (uniformly)
+    - exact
+    - resize
+    - jpeg
+    - brightness_contrast
+    - noise
+    - hflip
+    - vflip
+    - rot90
+    - crop_small
+    - rotate_small
+    - elastic
+    - crop_large
+
+hashing:
+  hash_bits: 64
+  hamming_radii: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  mih_substrings: auto          # "auto"/"pigeonhole" → m = r+1; "cost" → mih.choose_m (E2 compares both)
+
+embedding:
+  model: resnet18               # resnet18 | dinov2_small
+  batch_size: 64
+  image_size: 224
+
+similarity:
+  theta_min: 0.80               # candidate edge list contains ALL pairs with cosine ≥ θ_min
+  theta_grid_step: 0.005
+  topk: 10
+  block_bytes: 268435456        # 256 MB per similarity block
+
+existence_test:
+  epsilon: 0.01                 # smallest duplicate fraction we care about
+  delta: 0.01                   # failure probability
+  trials: 200
+  planted_rates: [0.0, 0.001, 0.005, 0.01, 0.05]
+
+split:
+  targets: {train: 0.70, val: 0.15, test: 0.15}
+  cpsat_time_limit_s: 30
+  dp_max_total: 2000
+
+eval:
+  bootstrap: 1000
+  ci: 0.95

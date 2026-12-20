@@ -1,0 +1,35 @@
+# Pinned versions, verified to install on CPU (macOS arm64, Python 3.12.8, 2026-12-20).
+# torch/torchvision: on Linux use the CPU-only wheels to avoid pulling CUDA (see README).
+
+# core
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+PyYAML==6.0.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scikit-image==0.26.0
+certifi==2026.11.20
+
+# data
+medmnist==3.0.2
+
+# embeddings (Stage 1, Level 2)
+torch==2.16.0
+torchvision==0.29.2
+timm==1.0.32
+
+# references / baselines ONLY (never replace the from-scratch core)
+ImageHash==5.0.3
+faiss-cpu==1.16.1
+hnswlib==0.8.0
+networkx==3.7
+ortools==9.15.6755
+imagededup==0.3.3.post2
+cleanlab==2.9.0
+
+# demo, plots, tests
+streamlit==1.68.0
+plotly==7.2.0
+matplotlib==3.11.2
+pytest==9.2.0

@@ -1,0 +1,118 @@
+# LeakFree
+
+Finding hidden duplicates and building leak-free train/val/test splits for medical image datasets.
+This is a Design and Analysis of Algorithms (DAA) semester project. The core algorithms are written from scratch, analyzed, and
+benchmarked. Libraries (FAISS, hnswlib, networkx, OR-Tools, imagehash, imagededup, cleanlab) are
+used only as baselines or to verify the from-scratch code.
+
+It runs on CPU only, needs no more than 8 GB of RAM, and caches every heavy step to disk.
+
+## Status
+
+| Milestone | Content | State |
+|---|---|---|
+| 1 | Skeleton, config, loaders, planted generator, union-find, exact hash | **done** |
+| 2 | dHash/pHash + D4, brute Hamming, BK-tree, MIH (E2) | **done** |
+| 3 | Embeddings, exact blocked cosine, SimHash LSH, HNSW (E3, E4) | todo |
+| 4 | Existence test (E1), Kruskal sweep + θ selection (E5), HAM10000 (E6) | todo |
+| 5 | Split algorithms + NP-hardness (E8) | todo |
+| 6 | Dinic separator (E9), Brain MRI contamination (E7) | todo |
+| 7 | Impact (E10), scaling (E11), Streamlit demo | todo |
+| 8 | Report polish | todo |
+
+## Setup
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+pytest
+```
+
+On Linux, install the CPU-only PyTorch wheels first so pip does not pull CUDA:
+`pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu`.
+
+All dependencies in `requirements.txt` installed on CPU (macOS arm64), including `faiss-cpu`,
+`hnswlib`, `ortools`, `imagededup` and `cleanlab`.
+
+## Data
+
+Nothing is downloaded silently. `scripts/01_download.py` prints the size and asks before it
+downloads. It refuses anything over 500 MB, or of unknown size, unless you pass `--allow-large`.
+It also verifies checksums.
+
+```bash
+python scripts/01_download.py list                              # sizes
+python scripts/01_download.py medmnist --flag chestmnist --size 64   # 383 MB, MD5-checked
+python scripts/01_download.py medmnist --flag dermamnist --size 64   #  95 MB (negative control)
+python scripts/01_download.py brain_mri                         # ~155 MB, needs Kaggle token
+python scripts/01_download.py ham10000 --allow-large            # ~2.8 GB, needs Kaggle token
+python scripts/01_download.py verify                            # re-check recorded checksums
+```
+
+Kaggle token: go to https://www.kaggle.com/settings, open API, and click "Create New Token". Save the file as
+`~/.kaggle/kaggle.json` and run `chmod 600` on it. You can also download the dataset by hand and unzip it into
+`data/raw/brain_mri/` (it must contain `Training/` and `Testing/`) or `data/raw/ham10000/`.
+
+| Dataset | Role | Notes |
+|---|---|---|
+| Brain Tumor MRI (Nickparvar) | positive control, main demo | 7,023 images, 4 classes, official Training/Testing |
+| HAM10000 | ground-truth groups (`lesion_id`) | non-commercial license |
+| ChestMNIST 64 px | scaling to 112k | multi-label; we derive a primary class (0 = no finding) |
+| DermaMNIST 64 px | negative control (null distribution) | PathMNIST-64 is 1.02 GB, so it is optional |
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `scripts/00_smoke.py` | Milestone-1 smoke test on synthetic data, writes `results/m1_smoke.json` |
+| `scripts/01_download.py` | dataset downloads (explicit, size-checked, checksummed) |
+| `scripts/03_hash.py` | cache exact/dHash/pHash/D4 hashes for a dataset; `--verify-imagehash N` |
+| `scripts/08_bench.py e2` | E2 Hamming search benchmark, writes `results/E2_hamming.json` and figures (about 10 min) |
+| `scripts/09_make_demo_bundle.py` | offline demo bundle (uses Brain MRI if downloaded, otherwise synthetic) and `results/E4_hash_levels.json` |
+| `scripts/02,04–07` | added in later milestones |
+
+## Demo
+
+```bash
+python scripts/09_make_demo_bundle.py      # ~15 s, ~24 MB under artifacts/demo_bundle
+streamlit run app/Home.py                  # http://localhost:8501
+```
+
+Pages that work now: Home (runs the implemented pipeline stages), **Find duplicates** (every
+level and search method runs live on the bundle, with a pair gallery and LEAK badges), **Check one image**
+(live pHash + D4 lookup), and **Algorithms & complexity** (measured E2 scaling and proof sketches).
+The other pages say which milestone adds them and show no numbers until then.
+
+## Tests
+
+```bash
+pytest              # fast suite (~30 s)
+pytest -m slow      # exhaustive BK-tree checks at 20k codes, r = 3..10 (~4 min)
+```
+
+## Known platform issue (macOS)
+
+`faiss-cpu` and `torch` each bundle their own OpenMP runtime (`libomp`). When both start in one
+process, it aborts with "OMP: Error #15". FAISS is only a reference here, so it never runs in a process
+that imported torch. `search/refs.py` raises a clear error instead, and loaders read MedMNIST metadata without
+importing the `medmnist` package, which would import torch. Embedding scripts (Milestone 3) cache arrays to
+disk, and FAISS comparisons run on those arrays in a separate process.
+
+## Layout
+
+```
+configs/default.yaml   the single source of configuration (its hash goes into every result)
+src/leakfree/          data/ hashing/ search/ estimate/ graph/ split/ eval/ bench/
+scripts/               numbered CLI steps
+artifacts/             cached hashes, embeddings, edges, merge logs (gitignored)
+results/               <experiment>.json (latest) + <experiment>__<timestamp>.json
+report/                algorithms.md, proofs.md, experiments.md, figures/
+tests/                 pytest
+```
+
+## Honesty rules
+
+Every number in the report or demo comes from a `results/*.json` file written by a script. Failures
+and skipped experiments are recorded, not hidden.

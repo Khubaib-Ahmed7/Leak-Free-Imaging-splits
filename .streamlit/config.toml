@@ -1,0 +1,15 @@
+[theme]
+# Light theme pinned: the split colors (train blue / val amber / test violet) pass the
+# colorblind-safety checks on the light surface but not on dark (violet vs blue).
+base = "light"
+primaryColor = "#2a78d6"
+backgroundColor = "#fcfcfb"
+secondaryBackgroundColor = "#f3f2ee"
+textColor = "#0b0b0b"
+
+[server]
+headless = true
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

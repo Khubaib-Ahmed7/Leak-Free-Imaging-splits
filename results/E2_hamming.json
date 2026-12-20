@@ -1,0 +1,1291 @@
+{
+  "experiment": "E2_hamming",
+  "timestamp_utc": "2026-12-20T06:04:05+00:00",
+  "config_hash": "276f843c5795",
+  "config_path": "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/configs/default.yaml",
+  "seed": 1234,
+  "machine": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.8"
+  },
+  "metrics": {
+    "workload": "uniform random 64-bit codes + 1% planted near pairs at distance 0..10",
+    "budget_s": 60.0,
+    "quick": false,
+    "vs_n": {
+      "r": 6,
+      "rows": [
+        {
+          "n": 1000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.0036789169971598312,
+          "pairs": 6,
+          "identical_to_brute": true
+        },
+        {
+          "n": 1000,
+          "r": 6,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 0.0766420419968199,
+          "pairs": 6,
+          "identical_to_brute": true
+        },
+        {
+          "n": 1000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.0009825839952100068,
+          "pairs": 6,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 1000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.0007340840093092993,
+          "pairs": 6,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 1000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.00039929199556354433,
+          "pairs": 6,
+          "identical_to_brute": true
+        },
+        {
+          "n": 1000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.0009990000107791275,
+          "pairs": 6,
+          "identical_to_brute": true
+        },
+        {
+          "n": 2000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.014138165992335416,
+          "pairs": 12,
+          "identical_to_brute": true
+        },
+        {
+          "n": 2000,
+          "r": 6,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 0.3010279170121066,
+          "pairs": 12,
+          "identical_to_brute": true
+        },
+        {
+          "n": 2000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.0022044170036679134,
+          "pairs": 12,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 2000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.001901875002658926,
+          "pairs": 12,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 2000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.0008339999913005158,
+          "pairs": 12,
+          "identical_to_brute": true
+        },
+        {
+          "n": 2000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.0020838749915128574,
+          "pairs": 12,
+          "identical_to_brute": true
+        },
+        {
+          "n": 5000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.07965708400297444,
+          "pairs": 31,
+          "identical_to_brute": true
+        },
+        {
+          "n": 5000,
+          "r": 6,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 1.610556750005344,
+          "pairs": 31,
+          "identical_to_brute": true
+        },
+        {
+          "n": 5000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.006605083006434143,
+          "pairs": 31,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 5000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.0061556250002468005,
+          "pairs": 31,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 5000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.004693458991823718,
+          "pairs": 31,
+          "identical_to_brute": true
+        },
+        {
+          "n": 5000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.009188458003336564,
+          "pairs": 31,
+          "identical_to_brute": true
+        },
+        {
+          "n": 10000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.21166966699820478,
+          "pairs": 67,
+          "identical_to_brute": true
+        },
+        {
+          "n": 10000,
+          "r": 6,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 5.807259833003627,
+          "pairs": 67,
+          "identical_to_brute": true
+        },
+        {
+          "n": 10000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.019197041998268105,
+          "pairs": 67,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 10000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.019451041996944696,
+          "pairs": 67,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 10000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.015645416991901584,
+          "pairs": 67,
+          "identical_to_brute": true
+        },
+        {
+          "n": 10000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.026645749996532686,
+          "pairs": 67,
+          "identical_to_brute": true
+        },
+        {
+          "n": 20000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7768776669981889,
+          "pairs": 116,
+          "identical_to_brute": true
+        },
+        {
+          "n": 20000,
+          "r": 6,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 22.487840208996204,
+          "pairs": 116,
+          "identical_to_brute": true
+        },
+        {
+          "n": 20000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.09241745799954515,
+          "pairs": 116,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 20000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.0808157499996014,
+          "pairs": 116,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 20000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.08011662500211969,
+          "pairs": 116,
+          "identical_to_brute": true
+        },
+        {
+          "n": 20000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.24150529199687298,
+          "pairs": 116,
+          "identical_to_brute": true
+        },
+        {
+          "n": 50000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 5.1242587500019,
+          "pairs": 319,
+          "identical_to_brute": true
+        },
+        {
+          "n": 50000,
+          "r": 6,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 128.4491613329883,
+          "pairs": 319,
+          "identical_to_brute": true
+        },
+        {
+          "n": 50000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.4104742080089636,
+          "pairs": 319,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 50000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.49393520900048316,
+          "pairs": 319,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 50000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.6165400840109214,
+          "pairs": 319,
+          "identical_to_brute": true
+        },
+        {
+          "n": 50000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.11620645799848717,
+          "pairs": 319,
+          "identical_to_brute": true
+        },
+        {
+          "n": 100000,
+          "r": 6,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 16.39867883399711,
+          "pairs": 671,
+          "identical_to_brute": true
+        },
+        {
+          "n": 100000,
+          "r": 6,
+          "method": "bktree",
+          "status": "skipped: over budget"
+        },
+        {
+          "n": 100000,
+          "r": 6,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.5515459589951206,
+          "pairs": 671,
+          "identical_to_brute": true,
+          "m": 4
+        },
+        {
+          "n": 100000,
+          "r": 6,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 1.3993043749942444,
+          "pairs": 671,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "n": 100000,
+          "r": 6,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 1.4782357499934733,
+          "pairs": 671,
+          "identical_to_brute": true
+        },
+        {
+          "n": 100000,
+          "r": 6,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.18060820900427643,
+          "pairs": 671,
+          "identical_to_brute": true
+        }
+      ],
+      "slopes": {
+        "brute": {
+          "slope": 1.8255566492067767,
+          "intercept": -18.223129715828282,
+          "r2": 0.9966775822211158
+        },
+        "bktree": {
+          "slope": 1.9066979464332563,
+          "intercept": -15.77746589402947,
+          "r2": 0.9999163375107524
+        },
+        "mih_cost": {
+          "slope": 1.5661408609767018,
+          "intercept": -18.21801151943926,
+          "r2": 0.9683494962740095
+        },
+        "mih_pigeonhole": {
+          "slope": 1.8551531595019684,
+          "intercept": -20.921112951490972,
+          "r2": 0.9978032305598676
+        },
+        "faiss_flat": {
+          "slope": 1.9998406221879805,
+          "intercept": -22.41114076621203,
+          "r2": 0.9928188455661785
+        },
+        "faiss_multihash": {
+          "slope": 0.9497800258198533,
+          "intercept": -12.21083131870422,
+          "r2": 0.6762572593611338
+        }
+      }
+    },
+    "vs_r": {
+      "n": 20000,
+      "rows": [
+        {
+          "r": 0,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7541622080025263,
+          "pairs": 16,
+          "identical_to_brute": true
+        },
+        {
+          "r": 0,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 0.04381104100320954,
+          "pairs": 16,
+          "identical_to_brute": true
+        },
+        {
+          "r": 0,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.002229625009931624,
+          "pairs": 16,
+          "identical_to_brute": true,
+          "m": 1
+        },
+        {
+          "r": 0,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.0018583749915705994,
+          "pairs": 16,
+          "identical_to_brute": true,
+          "m": 1
+        },
+        {
+          "r": 0,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06378987499920186,
+          "pairs": 16,
+          "identical_to_brute": true
+        },
+        {
+          "r": 0,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.0026180830027442425,
+          "pairs": 16,
+          "identical_to_brute": true
+        },
+        {
+          "r": 1,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7349065829912433,
+          "pairs": 32,
+          "identical_to_brute": true
+        },
+        {
+          "r": 1,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 0.2245062090078136,
+          "pairs": 32,
+          "identical_to_brute": true
+        },
+        {
+          "r": 1,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.004377750010462478,
+          "pairs": 32,
+          "identical_to_brute": true,
+          "m": 2
+        },
+        {
+          "r": 1,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.003692999991471879,
+          "pairs": 32,
+          "identical_to_brute": true,
+          "m": 2
+        },
+        {
+          "r": 1,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06551270799536724,
+          "pairs": 32,
+          "identical_to_brute": true
+        },
+        {
+          "r": 1,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.0042209579987684265,
+          "pairs": 32,
+          "identical_to_brute": true
+        },
+        {
+          "r": 2,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7213900409988128,
+          "pairs": 43,
+          "identical_to_brute": true
+        },
+        {
+          "r": 2,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 0.996356374991592,
+          "pairs": 43,
+          "identical_to_brute": true
+        },
+        {
+          "r": 2,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.0061222920048749074,
+          "pairs": 43,
+          "identical_to_brute": true,
+          "m": 3
+        },
+        {
+          "r": 2,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.00536945799831301,
+          "pairs": 43,
+          "identical_to_brute": true,
+          "m": 3
+        },
+        {
+          "r": 2,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.05835858300270047,
+          "pairs": 43,
+          "identical_to_brute": true
+        },
+        {
+          "r": 2,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.009606667008483782,
+          "pairs": 43,
+          "identical_to_brute": true
+        },
+        {
+          "r": 3,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7146642080042511,
+          "pairs": 56,
+          "identical_to_brute": true
+        },
+        {
+          "r": 3,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 3.0962132919958094,
+          "pairs": 56,
+          "identical_to_brute": true
+        },
+        {
+          "r": 3,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.008513374996255152,
+          "pairs": 56,
+          "identical_to_brute": true,
+          "m": 4
+        },
+        {
+          "r": 3,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.008032208992517553,
+          "pairs": 56,
+          "identical_to_brute": true,
+          "m": 4
+        },
+        {
+          "r": 3,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06390449999889825,
+          "pairs": 56,
+          "identical_to_brute": true
+        },
+        {
+          "r": 3,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.009683500000392087,
+          "pairs": 56,
+          "identical_to_brute": true
+        },
+        {
+          "r": 4,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7308064999961061,
+          "pairs": 80,
+          "identical_to_brute": true
+        },
+        {
+          "r": 4,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 7.069239707998349,
+          "pairs": 80,
+          "identical_to_brute": true
+        },
+        {
+          "r": 4,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.015312499992433004,
+          "pairs": 80,
+          "identical_to_brute": true,
+          "m": 5
+        },
+        {
+          "r": 4,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.01473733299644664,
+          "pairs": 80,
+          "identical_to_brute": true,
+          "m": 5
+        },
+        {
+          "r": 4,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06152470799861476,
+          "pairs": 80,
+          "identical_to_brute": true
+        },
+        {
+          "r": 4,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.14179175000754185,
+          "pairs": 80,
+          "identical_to_brute": true
+        },
+        {
+          "r": 5,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7258889160002582,
+          "pairs": 99,
+          "identical_to_brute": true
+        },
+        {
+          "r": 5,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 13.017735625006026,
+          "pairs": 99,
+          "identical_to_brute": true
+        },
+        {
+          "r": 5,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.02965795800264459,
+          "pairs": 99,
+          "identical_to_brute": true,
+          "m": 6
+        },
+        {
+          "r": 5,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.028463042006478645,
+          "pairs": 99,
+          "identical_to_brute": true,
+          "m": 6
+        },
+        {
+          "r": 5,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.05895462499756832,
+          "pairs": 99,
+          "identical_to_brute": true
+        },
+        {
+          "r": 5,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.14463133399840444,
+          "pairs": 99,
+          "identical_to_brute": true
+        },
+        {
+          "r": 6,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7364521249983227,
+          "pairs": 111,
+          "identical_to_brute": true
+        },
+        {
+          "r": 6,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 25.445727250000346,
+          "pairs": 111,
+          "identical_to_brute": true
+        },
+        {
+          "r": 6,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.07801216699590441,
+          "pairs": 111,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "r": 6,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.06521670900110621,
+          "pairs": 111,
+          "identical_to_brute": true,
+          "m": 7
+        },
+        {
+          "r": 6,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06536095899355132,
+          "pairs": 111,
+          "identical_to_brute": true
+        },
+        {
+          "r": 6,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.14717066699813586,
+          "pairs": 111,
+          "identical_to_brute": true
+        },
+        {
+          "r": 7,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.7952882920071715,
+          "pairs": 135,
+          "identical_to_brute": true
+        },
+        {
+          "r": 7,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 32.12743737499113,
+          "pairs": 135,
+          "identical_to_brute": true
+        },
+        {
+          "r": 7,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.14265149999118876,
+          "pairs": 135,
+          "identical_to_brute": true,
+          "m": 8
+        },
+        {
+          "r": 7,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.13463891699211672,
+          "pairs": 135,
+          "identical_to_brute": true,
+          "m": 8
+        },
+        {
+          "r": 7,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06639491699752398,
+          "pairs": 135,
+          "identical_to_brute": true
+        },
+        {
+          "r": 7,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 0.14841237501241267,
+          "pairs": 135,
+          "identical_to_brute": true
+        },
+        {
+          "r": 8,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.8066155839915155,
+          "pairs": 157,
+          "identical_to_brute": true
+        },
+        {
+          "r": 8,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 40.054856458998984,
+          "pairs": 157,
+          "identical_to_brute": true
+        },
+        {
+          "r": 8,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.15401099999144208,
+          "pairs": 157,
+          "identical_to_brute": true,
+          "m": 5
+        },
+        {
+          "r": 8,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.3140375410002889,
+          "pairs": 157,
+          "identical_to_brute": true,
+          "m": 9
+        },
+        {
+          "r": 8,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.08113441600289661,
+          "pairs": 157,
+          "identical_to_brute": true
+        },
+        {
+          "r": 8,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 2.3747934580023866,
+          "pairs": 157,
+          "identical_to_brute": true
+        },
+        {
+          "r": 9,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.8768830409971997,
+          "pairs": 179,
+          "identical_to_brute": true
+        },
+        {
+          "r": 9,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 49.37715066599776,
+          "pairs": 179,
+          "identical_to_brute": true
+        },
+        {
+          "r": 9,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.15545504199690185,
+          "pairs": 179,
+          "identical_to_brute": true,
+          "m": 5
+        },
+        {
+          "r": 9,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.5630923339922447,
+          "pairs": 179,
+          "identical_to_brute": true,
+          "m": 10
+        },
+        {
+          "r": 9,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.05822408299718518,
+          "pairs": 179,
+          "identical_to_brute": true
+        },
+        {
+          "r": 9,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 2.3583198330015875,
+          "pairs": 179,
+          "identical_to_brute": true
+        },
+        {
+          "r": 10,
+          "n": 20000,
+          "method": "brute",
+          "status": "ok",
+          "time_s": 0.8572795420041075,
+          "pairs": 202,
+          "identical_to_brute": true
+        },
+        {
+          "r": 10,
+          "n": 20000,
+          "method": "bktree",
+          "status": "ok",
+          "time_s": 55.809172249995754,
+          "pairs": 202,
+          "identical_to_brute": true
+        },
+        {
+          "r": 10,
+          "n": 20000,
+          "method": "mih_cost",
+          "status": "ok",
+          "time_s": 0.3361902909964556,
+          "pairs": 202,
+          "identical_to_brute": true,
+          "m": 6
+        },
+        {
+          "r": 10,
+          "n": 20000,
+          "method": "mih_pigeonhole",
+          "status": "ok",
+          "time_s": 0.8529106250061886,
+          "pairs": 202,
+          "identical_to_brute": true,
+          "m": 11
+        },
+        {
+          "r": 10,
+          "n": 20000,
+          "method": "faiss_flat",
+          "status": "ok",
+          "time_s": 0.06035258300835267,
+          "pairs": 202,
+          "identical_to_brute": true
+        },
+        {
+          "r": 10,
+          "n": 20000,
+          "method": "faiss_multihash",
+          "status": "ok",
+          "time_s": 2.3719676660111872,
+          "pairs": 202,
+          "identical_to_brute": true
+        }
+      ]
+    },
+    "mih_m_sweep": {
+      "n": 100000,
+      "r": 6,
+      "rows": [
+        {
+          "m": 1,
+          "r_sub": 6,
+          "probes": 83278001.0,
+          "candidates": 4.5145094802225005e-07,
+          "cost": 1383217656.03979,
+          "status": "skipped: too many probes"
+        },
+        {
+          "m": 2,
+          "r_sub": 3,
+          "probes": 10978.0,
+          "candidates": 0.2556014806032181,
+          "cost": 182340.88872984794,
+          "status": "ok",
+          "time_s": 34.1562052500085,
+          "measured_probes_per_query": 10978.0,
+          "measured_candidates_per_query": 0.2845,
+          "identical_to_brute": true
+        },
+        {
+          "m": 3,
+          "r_sub": 2,
+          "probes": 718.0,
+          "candidates": 28.181076049804688,
+          "cost": 11953.902936695436,
+          "status": "ok",
+          "time_s": 2.6219030000065686,
+          "measured_probes_per_query": 718.0,
+          "measured_candidates_per_query": 28.20098,
+          "identical_to_brute": true
+        },
+        {
+          "m": 4,
+          "r_sub": 1,
+          "probes": 68.0,
+          "candidates": 103.759765625,
+          "cost": 1233.2153178867031,
+          "status": "ok",
+          "time_s": 0.5917620830005035,
+          "measured_probes_per_query": 68.0,
+          "measured_candidates_per_query": 103.7335,
+          "identical_to_brute": true
+        },
+        {
+          "m": 5,
+          "r_sub": 1,
+          "probes": 69.0,
+          "candidates": 1000.9765625,
+          "cost": 2147.04175523614,
+          "status": "ok",
+          "time_s": 1.6544962079933612,
+          "measured_probes_per_query": 69.0,
+          "measured_candidates_per_query": 1001.1302,
+          "identical_to_brute": true
+        },
+        {
+          "m": 6,
+          "r_sub": 1,
+          "probes": 70.0,
+          "candidates": 4492.1875,
+          "cost": 5654.862333210577,
+          "status": "ok",
+          "time_s": 4.990211708005518,
+          "measured_probes_per_query": 70.0,
+          "measured_candidates_per_query": 4492.35832,
+          "identical_to_brute": true
+        },
+        {
+          "m": 7,
+          "r_sub": 0,
+          "probes": 7.0,
+          "candidates": 1269.53125,
+          "cost": 1385.7987333210576,
+          "status": "ok",
+          "time_s": 1.3594124999945052,
+          "measured_probes_per_query": 7.0,
+          "measured_candidates_per_query": 1269.32466,
+          "identical_to_brute": true
+        },
+        {
+          "m": 8,
+          "r_sub": 0,
+          "probes": 8.0,
+          "candidates": 3125.0,
+          "cost": 3257.8771237954943,
+          "status": "ok",
+          "time_s": 3.0683712090103654,
+          "measured_probes_per_query": 8.0,
+          "measured_candidates_per_query": 3125.2746,
+          "identical_to_brute": true
+        },
+        {
+          "m": 9,
+          "r_sub": 0,
+          "probes": 9.0,
+          "candidates": 6640.625,
+          "cost": 6790.111764269931,
+          "status": "ok",
+          "time_s": 6.315505499995197,
+          "measured_probes_per_query": 9.0,
+          "measured_candidates_per_query": 6641.1693,
+          "identical_to_brute": true
+        },
+        {
+          "m": 10,
+          "r_sub": 0,
+          "probes": 10.0,
+          "candidates": 12500.0,
+          "cost": 12666.096404744369,
+          "status": "ok",
+          "time_s": 11.177808875014307,
+          "measured_probes_per_query": 10.0,
+          "measured_candidates_per_query": 12499.08968,
+          "identical_to_brute": true
+        },
+        {
+          "m": 11,
+          "r_sub": 0,
+          "probes": 11.0,
+          "candidates": 20312.5,
+          "cost": 20495.206045218805,
+          "status": "ok",
+          "time_s": 17.96910620800918,
+          "measured_probes_per_query": 11.0,
+          "measured_candidates_per_query": 20311.72074,
+          "identical_to_brute": true
+        },
+        {
+          "m": 12,
+          "r_sub": 0,
+          "probes": 12.0,
+          "candidates": 31250.0,
+          "cost": 31449.31568569324,
+          "status": "ok",
+          "time_s": 26.719437500010827,
+          "measured_probes_per_query": 12.0,
+          "measured_candidates_per_query": 31248.81738,
+          "identical_to_brute": true
+        },
+        {
+          "m": 13,
+          "r_sub": 0,
+          "probes": 13.0,
+          "candidates": 43750.0,
+          "cost": 43965.92532616768,
+          "status": "ok",
+          "time_s": 38.14518616699206,
+          "measured_probes_per_query": 13.0,
+          "measured_candidates_per_query": 43749.13622,
+          "identical_to_brute": true
+        },
+        {
+          "m": 14,
+          "r_sub": 0,
+          "probes": 14.0,
+          "candidates": 62500.0,
+          "cost": 62732.53496664212,
+          "status": "ok",
+          "time_s": 53.13763670800836,
+          "measured_probes_per_query": 14.0,
+          "measured_candidates_per_query": 62498.27204,
+          "identical_to_brute": true
+        },
+        {
+          "m": 15,
+          "r_sub": 0,
+          "probes": 15.0,
+          "candidates": 81250.0,
+          "cost": 81499.14460711656,
+          "status": "ok",
+          "time_s": 70.3386730409984,
+          "measured_probes_per_query": 15.0,
+          "measured_candidates_per_query": 81248.93692,
+          "identical_to_brute": true
+        },
+        {
+          "m": 16,
+          "r_sub": 0,
+          "probes": 16.0,
+          "candidates": 100000.0,
+          "cost": 100265.75424759099,
+          "status": "ok",
+          "time_s": 86.54253700000118,
+          "measured_probes_per_query": 16.0,
+          "measured_candidates_per_query": 99998.47768,
+          "identical_to_brute": true
+        }
+      ],
+      "chosen_m": 4,
+      "fastest_measured_m": 4
+    },
+    "memory_n20k_r6": {
+      "brute": {
+        "peak_mb_tracemalloc": 265.3076171875,
+        "note": ""
+      },
+      "bktree": {
+        "peak_mb_tracemalloc": 4.930843353271484,
+        "note": ""
+      },
+      "mih_cost": {
+        "peak_mb_tracemalloc": 35.47887706756592,
+        "note": ""
+      },
+      "mih_pigeonhole": {
+        "peak_mb_tracemalloc": 35.4785795211792,
+        "note": ""
+      },
+      "faiss_flat": {
+        "peak_mb_tracemalloc": 1.0028467178344727,
+        "note": "C++ allocations (FAISS) invisible to tracemalloc"
+      },
+      "faiss_multihash": {
+        "peak_mb_tracemalloc": 1.0028715133666992,
+        "note": "C++ allocations (FAISS) invisible to tracemalloc"
+      }
+    },
+    "all_outputs_identical_to_brute": true,
+    "figures": [
+      "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/report/figures/E2_time_vs_n.png",
+      "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/report/figures/E2_time_vs_r.png",
+      "/Users/robbannn/Desktop/PROJECTS/DAA_Image_hash/report/figures/E2_mih_m_sweep.png"
+    ]
+  }
+}
