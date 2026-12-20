@@ -1,22 +1,19 @@
 #!/usr/bin/env python
-"""Build the offline demo bundle (artifacts/demo_bundle/) used by the Streamlit app.
+"""Experiment E4 (hash levels): how well each hash level finds planted copies.
 
-    python scripts/09_make_demo_bundle.py [--source auto|brain_mri|synthetic]
+    python scripts/09_hash_levels.py [--source auto|brain_mri|synthetic]
 
-Contents: 1,500 base images at 128 px (grayscale) + 150 planted copies (all 12 transform
-families, copies placed in a random split so some leak), their hashes, and metadata.
-``--source auto`` uses Brain MRI when it has been downloaded, otherwise synthetic images (the
-app says which one it is showing).
-
-Also writes results/E4_hash_levels.json: planted-pair recall per transform family for every
-hash level (dHash, pHash, ±D4) and radius 0..16 on this bundle. (Embedding levels are added to
-E4 in Milestone 3.)
+Builds a test set of 1,500 base images at 128 px (grayscale) + 150 planted copies (all 12
+transform families, copies placed in a random split so some leak), hashes it, and writes
+results/E4_hash_levels.json: planted-pair recall per transform family for every hash level
+(dHash, pHash, +/-D4) and radius 0..16. ``--source auto`` uses Brain MRI when it has been
+downloaded, otherwise synthetic images (recorded as ``bundle_source`` in the result).
+(Embedding levels are added to E4 in Milestone 3.)
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -25,7 +22,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from leakfree.config import config_hash, load_config, resolve_path, save_result  # noqa: E402
+from leakfree.config import load_config, resolve_path, save_result, utf8_console  # noqa: E402
 from leakfree.data.dataset import ImageDataset  # noqa: E402
 from leakfree.data.loaders import load_brain_mri, stratified_subsample  # noqa: E402
 from leakfree.data.planted import plant_duplicates  # noqa: E402
@@ -77,6 +74,7 @@ def base_dataset(source: str, cfg: dict, n: int) -> ImageDataset:
 
 
 def main() -> None:
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", choices=["auto", "brain_mri", "synthetic"], default="auto")
     ap.add_argument("--n", type=int, default=1500)
@@ -89,23 +87,9 @@ def main() -> None:
     pd = plant_duplicates(base, args.planted / len(base), cfg["planted"]["families"],
                           seed=cfg["seed"], copy_split="random", strength=cfg["planted"]["strength"])
     ds = pd.dataset
-    print(f"bundle: {len(ds)} images ({pd.num_planted} planted)")
+    print(f"test set: {len(ds)} images ({pd.num_planted} planted)")
     hashes = compute_hashes(ds, progress=lambda i, n: print(f"\r  hashing {i}/{n}", end=""))
     print()
-    thumbs = np.stack([to_square_gray(ds.get_image(i)) for i in range(len(ds))])
-
-    out = resolve_path(cfg["paths"]["artifacts"]) / "demo_bundle"
-    out.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(out / "thumbs.npz", thumbs=thumbs)
-    np.savez(out / "hashes.npz", **hashes)
-    meta = {
-        "source": base.meta["source"], "name": ds.name, "n": len(ds), "n_original": pd.n_original,
-        "ids": ds.ids, "labels": ds.labels.tolist(), "class_names": ds.class_names,
-        "splits": ds.splits.tolist(), "planted_pairs": pd.pairs.tolist(),
-        "planted_families": pd.families, "planted_levels": pd.levels,
-        "planted_params": pd.params, "config_hash": config_hash(cfg), "image_size": SIZE,
-    }
-    (out / "meta.json").write_text(json.dumps(meta))
 
     # E4 (hash levels): recall per family for each level and radius
     rows = []
@@ -115,12 +99,10 @@ def main() -> None:
             s = summarize(len(ds), pairs, pd.pairs, ds.splits)
             fam = planted_recall_table(len(ds), pairs, pd.pairs, pd.families, pd.levels)
             rows.append({"level": level, "r": r, **s, "per_family": fam})
-    e4 = {"bundle_source": meta["source"], "n": len(ds), "planted": pd.num_planted,
+    e4 = {"bundle_source": base.meta["source"], "n": len(ds), "planted": pd.num_planted,
           "note": "hash levels only; embedding levels are added in Milestone 3", "rows": rows}
     save_result("E4_hash_levels", e4, cfg)
 
-    size_mb = sum(p.stat().st_size for p in out.iterdir()) / 2**20
-    print(f"wrote {out} ({size_mb:.1f} MB)")
     for level in ("phash", "phash_d4"):
         r8 = next(x for x in rows if x["level"] == level and x["r"] == 8)
         print(f"  {level:9s} r=8: planted recall {r8['planted_recall']:.2f}, "
