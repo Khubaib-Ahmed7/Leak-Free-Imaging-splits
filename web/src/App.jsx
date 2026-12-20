@@ -8,23 +8,26 @@ import { Grouping } from "./chapters/Grouping.jsx";
 import { Findings, Fix } from "./chapters/Findings.jsx";
 import { Appendix, Roadmap } from "./chapters/Roadmap.jsx";
 import { useActiveSection, useScrollProgress } from "./lib/hooks.js";
+import TestPage from "./TestPage.jsx";
+
+const routeOf = () => (window.location.hash.startsWith("#/test") ? "test" : "story");
 
 const TOC = [
   { group: "The problem" },
-  { id: "problem", n: 1, t: "Why duplicates break evaluation" },
-  { id: "pipeline", n: 2, t: "The pipeline at a glance" },
-  { group: "Finding duplicates" },
-  { id: "exact", n: 3, t: "Exact copies: hashing vs sorting", done: true },
-  { id: "fingerprint", n: 4, t: "Perceptual fingerprints (pHash)", done: true },
-  { id: "compare", n: 5, t: "Hamming distance", done: true },
-  { id: "d4", n: 6, t: "Rotations and mirrors", done: true },
-  { id: "search", n: 7, t: "Fast search: BK-tree, MIH", done: true },
-  { id: "threshold", n: 8, t: "Choosing the radius", done: true },
-  { id: "grouping", n: 9, t: "Groups with union-find", done: true },
+  { id: "problem", n: 1, t: "Copies on both sides" },
+  { id: "pipeline", n: 2, t: "The pipeline" },
+  { group: "How we find them" },
+  { id: "exact", n: 3, t: "Identical scans", done: true },
+  { id: "fingerprint", n: 4, t: "A visual fingerprint", done: true },
+  { id: "compare", n: 5, t: "Counting differences", done: true },
+  { id: "d4", n: 6, t: "Rotations & mirrors", done: true },
+  { id: "search", n: 7, t: "Fast search", done: true },
+  { id: "threshold", n: 8, t: "Where to draw the line", done: true },
+  { id: "grouping", n: 9, t: "Groups of copies", done: true },
   { group: "Results" },
   { id: "findings", n: 10, t: "What we found", done: true },
-  { id: "fix", n: 11, t: "The fix: leak-free split" },
-  { id: "roadmap", n: 12, t: "The rest of the pipeline" },
+  { id: "fix", n: 11, t: "The fix" },
+  { id: "roadmap", n: 12, t: "What's next" },
   { id: "appendix", n: 13, t: "Complexity & method" },
 ];
 const IDS = TOC.filter((x) => x.id).map((x) => x.id);
@@ -32,6 +35,12 @@ const IDS = TOC.filter((x) => x.id).map((x) => x.id);
 export default function App() {
   const [S, setS] = useState(null);
   const [err, setErr] = useState(null);
+  const [route, setRoute] = useState(routeOf());
+  useEffect(() => {
+    const on = () => setRoute(routeOf());
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
   const active = useActiveSection(IDS);
   const progress = useScrollProgress();
   useEffect(() => {
@@ -42,8 +51,10 @@ export default function App() {
   }, []);
 
   useEffect(() => { // deep links (#chapter) need the content to exist before scrolling
-    if (S && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-  }, [S]);
+    if (!S) return;
+    if (route === "test") window.scrollTo({ top: 0, behavior: "instant" });
+    else if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, [S, route]);
 
   if (err) return (
     <div style={{ padding: 48, maxWidth: 680 }}>
@@ -59,11 +70,16 @@ export default function App() {
         <a className="brand" href="#top" style={{ color: "inherit", textDecoration: "none" }}>
           <span className="brand-mark"><i /><i /></span>LeakFree
         </a>
-        <span className="sub">Hidden duplicates in medical imaging · a DAA project</span>
+        <span className="sub">Hidden duplicates in medical imaging</span>
         <span className="spacer" />
-        <a className="btn" href="#findings" style={{ padding: "6px 12px", fontSize: 14 }}>Findings</a>
+        <nav className="navtabs">
+          <a href="#top" className={route === "story" ? "on" : ""}>How it works</a>
+          <a href="#/test" className={route === "test" ? "on" : ""}>Test an image</a>
+        </nav>
+        <a className="btn" href="https://github.com/Khubaib-Ahmed7/Leak-Free-Imaging-splits" target="_blank" rel="noreferrer" style={{ padding: "6px 12px", fontSize: 14 }}>GitHub ↗</a>
         <div className="progress" style={{ width: `${progress * 100}%` }} />
       </header>
+      {route === "test" ? <TestPage S={S} /> : (
       <div className="layout">
         <nav className="toc" aria-label="Chapters">
           {TOC.map((x, i) => x.group ? <h6 key={i} className={i ? "group" : ""}>{x.group}</h6> : (
@@ -96,6 +112,7 @@ export default function App() {
           </footer>
         </main>
       </div>
+      )}
     </>
   );
 }
