@@ -28,8 +28,6 @@ ortools==9.15.6755
 imagededup==0.3.3.post2
 cleanlab==2.9.0
 
-# demo, plots, tests
-streamlit==1.68.0
-plotly==7.2.0
+# plots, tests
 matplotlib==3.11.2
 pytest==9.2.0
