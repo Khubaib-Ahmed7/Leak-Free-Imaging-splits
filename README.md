@@ -2,6 +2,11 @@
 
 **Hidden duplicates in medical image datasets, and the algorithms that find them.**
 
+**▶ Live demo: [leak-free-imaging-splits.vercel.app](https://leak-free-imaging-splits.vercel.app/)** · walk through the
+pipeline visually, or [test your own scan](https://leak-free-imaging-splits.vercel.app/#/test) in the browser.
+**📄 Documentation:** [LeakFree_documentation.pdf](docs/report/LeakFree_documentation.pdf) (IEEE-style report, 12 pages,
+LaTeX source in [`docs/report/`](docs/report/)).
+
 Medical image datasets often contain the same scan more than once: re-saved, resized, rotated or mirrored. When one
 copy lands in the training set and its twin in the test set, a model is graded on images it has already seen, and its
 reported accuracy is inflated. LeakFree finds those copies quickly and exactly, groups them, and (in later milestones)
@@ -132,7 +137,7 @@ large for one side.
 
 ## Try it: test your own scan
 
-The web app's **Test an image** page fingerprints a scan in your browser and searches all 7,023 dataset scans in all 8
+The web app's **[Test an image](https://leak-free-imaging-splits.vercel.app/#/test)** page fingerprints a scan in your browser and searches all 7,023 dataset scans in all 8
 orientations. Nothing is uploaded. You can drop in several files at once, or take a sample and mirror, rotate, darken
 or crop it to see whether it is still recognised. The JavaScript port of pHash/dHash, including Pillow's fixed-point
 Lanczos resampling, is **bit-identical to the Python pipeline** (checked on 192 hashes).
@@ -192,7 +197,7 @@ Proofs (pigeonhole for MIH, triangle inequality for the BK-tree, union by rank, 
 
 ## Quick start: the web app
 
-The web app is the main presentation. Its data is already computed and committed under
+The web app is the main presentation. It is deployed at **https://leak-free-imaging-splits.vercel.app/**. Its data is already computed and committed under
 `web/public/data/`, so it runs without Python or the dataset. You need Node.js 20.19+ or 22.12+ (required by Vite 7);
 check with `node --version`.
 
@@ -293,6 +298,13 @@ scans before using it. You can also download a dataset by hand and unzip it into
 Scripts write `results/<experiment>.json` (latest) plus a timestamped copy. Back up or commit `results/`
 before re-running a script on different data, because the latest file is overwritten.
 
+## Documentation (LaTeX)
+
+```bash
+python docs/report/make_figures.py            # regenerates the explanatory figures from committed data
+cd docs/report && tectonic leakfree.tex       # or: latexmk -pdf leakfree.tex  ->  leakfree.pdf
+```
+
 ## Tests
 
 ```bash
@@ -332,6 +344,7 @@ src/leakfree/          data/ hashing/ search/ estimate/ graph/ split/ eval/ benc
 scripts/               numbered CLI steps
 web/                   React web app (explorable explanation + test page); data in web/public/data/
 docs/images/           figures used in this README (screenshots of the web app)
+docs/report/           LaTeX documentation: leakfree.tex, LeakFree_documentation.pdf, figures/, make_figures.py
 artifacts/             cached hashes, embeddings, edges, merge logs (gitignored)
 results/               <experiment>.json (latest) + <experiment>__<timestamp>.json
 report/                algorithms.md, proofs.md, experiments.md, figures/
