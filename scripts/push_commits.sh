@@ -4,6 +4,7 @@
 #   scripts/push_commits.sh               # commit + push each file
 #   scripts/push_commits.sh --dry-run     # only show what would be committed
 #   scripts/push_commits.sh --push-at-end # commit each file, push once at the end
+#   scripts/push_commits.sh README.md docs/  # only these paths (files or folder prefixes)
 #
 # Commits are authored with YOUR git identity (git config user.name / user.email) and carry no
 # co-author trailers. Files are committed in a readable order: core library, scripts, tests,
@@ -14,13 +15,21 @@ cd "$(git rev-parse --show-toplevel)"
 
 DRY=0
 EACH=1
+ONLY=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
     --push-at-end) EACH=0 ;;
-    *) echo "unknown option: $a" >&2; exit 2 ;;
+    -*) echo "unknown option: $a" >&2; exit 2 ;;
+    *) ONLY+=("$a") ;;
   esac
 done
+wanted() {  # with no path arguments every change is wanted
+  [[ ${#ONLY[@]} -eq 0 ]] && return 0
+  local p="$1" o
+  for o in "${ONLY[@]}"; do [[ "$p" == "$o" || "$p" == "${o%/}/"* ]] && return 0; done
+  return 1
+}
 
 NAME="$(git config user.name || true)"
 EMAIL="$(git config user.email || true)"
@@ -69,6 +78,7 @@ entries=()
 while IFS= read -r -d '' e; do
   st="${e:0:2}"; p="${e:3}"
   if [[ "$st" == R* ]]; then IFS= read -r -d '' _old || true; fi
+  wanted "$p" || continue
   entries+=("$(prio "$p")"$'\t'"$st"$'\t'"$p")
 done < <(git status --porcelain -z -uall)
 
