@@ -26,9 +26,9 @@ export function PHash({ S }) {
   const [step, setStep] = useState(0);
   const [play, setPlay] = useState(true);
   const [ref, seen] = useInView(0.3);
-  const [fill, setFill] = useState(0);
+  const [fill, setFill] = useState(STATIC ? 64 : 0);
   useInterval(() => setStep((s) => (s + 1) % 5), 4200, seen && play);
-  useEffect(() => { if (step === 4) { setFill(0); } }, [step]);
+  useEffect(() => { if (step === 4 && !STATIC) setFill(0); }, [step]);
   useInterval(() => setFill((f) => Math.min(64, f + 2)), 40, step === 4 && fill < 64);
   const ih = W.results.hash_vs_imagehash?.metrics;
   const steps = [
