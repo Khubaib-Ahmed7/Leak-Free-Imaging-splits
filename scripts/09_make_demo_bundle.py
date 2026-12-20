@@ -47,6 +47,20 @@ def base_dataset(source: str, cfg: dict, n: int) -> ImageDataset:
         try:
             ds = load_brain_mri(resolve_path(cfg["datasets"]["brain_mri"]["root"]))
             sub = stratified_subsample(ds, n, cfg["seed"])
+            hp = resolve_path(cfg["paths"]["artifacts"]) / "brain_mri" / "hashes.npz"
+            if hp.exists():  # make sure real duplicate pairs (incl. train↔test leaks) are included
+                from leakfree.search.dispatch import confirmed_pairs
+
+                pairs, _ = confirmed_pairs(dict(np.load(hp)))
+                rng = np.random.default_rng(cfg["seed"])
+                cross = ds.splits[pairs[:, 0]] != ds.splits[pairs[:, 1]]
+                pick = np.concatenate([rng.choice(np.flatnonzero(cross), 220, replace=False),
+                                       rng.choice(np.flatnonzero(~cross), 80, replace=False)])
+                must = np.unique(pairs[pick])
+                rest = np.setdiff1d(np.arange(len(ds)), must)
+                fill = rng.choice(rest, max(0, n - len(must)), replace=False)
+                sub = ds.subset(np.sort(np.concatenate([must, fill])))
+                print(f"included {len(must)} scans from {len(pick)} real duplicate pairs")
             arrays = np.stack([to_square_gray(sub.get_image(i)) for i in range(len(sub))])
             print(f"source: Brain MRI ({len(sub)} of {len(ds)} images, stratified)")
             return ImageDataset("brain_mri_demo", sub.ids, sub.labels, sub.class_names,
