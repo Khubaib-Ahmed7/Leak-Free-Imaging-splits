@@ -6,6 +6,8 @@ Usage
     python scripts/01_download.py medmnist --flag chestmnist --size 64
     python scripts/01_download.py medmnist --flag dermamnist --size 64
     python scripts/01_download.py brain_mri            # Kaggle CLI + ~/.kaggle/kaggle.json
+    python scripts/01_download.py brain_mri --mirror hf   # no token: Hugging Face mirror of the
+                                                          # same Kaggle zip (structure verified)
     python scripts/01_download.py ham10000 --allow-large   # ≈ 3 GB
     python scripts/01_download.py verify               # re-check all recorded checksums
 
@@ -55,6 +57,11 @@ def _ssl_context() -> ssl.SSLContext:
 
 
 SSL_CTX = _ssl_context()
+# Public Hugging Face mirror of the Kaggle archive (same zip, 156 MB). Verified after download:
+# Training/ and Testing/ with 4 class folders and exactly 5,712 + 1,311 images.
+BRAIN_MRI_HF_MIRROR = ("https://huggingface.co/datasets/tejovanth/Brain_Tumor_MRI_Dataset/"
+                       "resolve/main/Brain%20Tumor%20MRI.zip")
+BRAIN_MRI_EXPECTED = {"train": 5712, "test": 1311}
 MEDMNIST_ZENODO = "https://zenodo.org/records/10519652/files/{fname}?download=1"
 
 
@@ -187,6 +194,36 @@ def get_kaggle(args, cfg, key: str) -> None:
             zf.extractall(root)
 
 
+def get_brain_mri_mirror(args, cfg) -> None:
+    root = resolve_path(cfg["datasets"]["brain_mri"]["root"])
+    raw = resolve_path(cfg["paths"]["raw"])
+    root.mkdir(parents=True, exist_ok=True)
+    dest = root / "brain_tumor_mri.zip"
+    if not dest.exists():
+        size = remote_size_mb(BRAIN_MRI_HF_MIRROR)
+        confirm("brain_mri (Hugging Face mirror of the Kaggle zip)", size,
+                cfg["download"]["max_mb_without_asking"], args.yes, args.allow_large)
+        print(f"  from {BRAIN_MRI_HF_MIRROR}")
+        download_resumable(BRAIN_MRI_HF_MIRROR, dest)
+    rel = str(dest.relative_to(raw))
+    digest = file_digest(dest, "sha256")
+    _, db = checksum_db(raw)
+    if rel in db and db[rel]["digest"] != digest:
+        sys.exit(f"  CHECKSUM CHANGED for {rel}; investigate before using it.")
+    record_checksum(raw, rel, "sha256", digest)
+    print(f"  sha256 {digest[:16]}… recorded; unzipping")
+    with zipfile.ZipFile(dest) as zf:
+        zf.extractall(root)
+    from leakfree.data.loaders import load_brain_mri
+
+    ds = load_brain_mri(root)
+    got = ds.summary()["split_counts"]
+    if got != BRAIN_MRI_EXPECTED:
+        sys.exit(f"  STRUCTURE MISMATCH: split counts {got} != {BRAIN_MRI_EXPECTED}. "
+                 "This mirror is not the original dataset; do not use it.")
+    print(f"  verified: {got} (matches the original Nickparvar dataset)")
+
+
 def verify_all(cfg) -> None:
     raw = resolve_path(cfg["paths"]["raw"])
     _, db = checksum_db(raw)
@@ -220,6 +257,8 @@ def main() -> None:
     ap.add_argument("--config", default=None)
     ap.add_argument("--yes", action="store_true", help="do not prompt (size limit still applies)")
     ap.add_argument("--allow-large", action="store_true", help="allow downloads above the limit")
+    ap.add_argument("--mirror", choices=["kaggle", "hf"], default="kaggle",
+                    help="brain_mri source: Kaggle CLI (token) or Hugging Face mirror (no token)")
     args = ap.parse_args()
     cfg = load_config(args.config)
     if args.size is None:
@@ -229,6 +268,8 @@ def main() -> None:
         list_datasets(cfg)
     elif args.what == "medmnist":
         get_medmnist(args, cfg)
+    elif args.what == "brain_mri" and args.mirror == "hf":
+        get_brain_mri_mirror(args, cfg)
     elif args.what in ("brain_mri", "ham10000"):
         get_kaggle(args, cfg, args.what)
     else:
