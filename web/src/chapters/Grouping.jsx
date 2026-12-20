@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { AlgoCard, Callout, Chapter, Figure, Proof } from "../components/ui.jsx";
 import { fmt, TracedUnionFind } from "../lib/algo.js";
 import { useInterval, useInView } from "../lib/hooks.js";
+import { ClusterGraph, Deep, Takeaway } from "../components/visuals.jsx";
 
 const SC = { train: "#2a78d6", test: "#4a3aa7" };
 
@@ -64,8 +65,11 @@ export function Grouping({ S }) {
   const pt = (i) => [160 + 130 * Math.cos((2 * Math.PI * i) / n - Math.PI / 2), 150 + 120 * Math.sin((2 * Math.PI * i) / n - Math.PI / 2)];
   const comps = new Set(Array.from({ length: n }, (_, i) => { let x = i; while (snaps[k].parent[x] !== x) x = snaps[k].parent[x]; return x; }));
   return (
-    <Chapter id="grouping" n={9} kicker="Step 7" stage="Stage 2 · groups" title="From pairs to groups: union-find"
-      lede="A scan can have many copies, and copies of copies. What must stay on one side of the split is the whole connected group, so the pairs have to be merged into components.">
+    <Chapter id="grouping" n={9} kicker="Step 7" stage="grouping" title="Copies of copies form groups"
+      lede="Each line is a confirmed copy. Pulled together, they form groups: and a group must stay on one side of the line.">
+      <ClusterGraph C={S.web.cluster} />
+      <Takeaway><b>{fmt(T.groups)}</b> groups in total. The biggest holds <b>{T.largest_group}</b> versions of near-identical scans.</Takeaway>
+      <Deep title="Under the hood: union-find, step by step">
       <Figure n="9.1" title="Union-find on real duplicate pairs, one edge at a time"
         right={<div style={{ display: "flex", gap: 8 }}>
           <button className="btn" onClick={() => { setPlay(false); setK((x) => Math.max(0, x - 1)); }}>← step</button>
@@ -127,6 +131,7 @@ union(a, b):
             one side without unbalancing the split, which is the case for the max-flow separator in Milestone 6.</Callout>
         </div>
       </div>
+      </Deep>
     </Chapter>
   );
 }
