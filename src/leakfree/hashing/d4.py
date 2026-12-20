@@ -79,3 +79,23 @@ def d4_self_join(
         all_p.append(p[keep])
         all_d.append(d[keep])
     return canonical_pairs(np.concatenate(all_p), np.concatenate(all_d), reduce="min")
+
+
+def d4_pair_distances(
+    phash_d4: np.ndarray, dhash_d4: np.ndarray, pairs: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """For each pair {i, j}: (best pHash H_D4, dHash distance IN THAT SAME orientation, g).
+
+    The orientation g is the one minimising the pHash distance (over both query directions).
+    Checking dHash in the same orientation gives an independent confirmation: two unrelated
+    images rarely agree on both fingerprints.
+    """
+    a, b = np.asarray(pairs[:, 0]), np.asarray(pairs[:, 1])
+    dp1 = hamming(phash_d4[a], phash_d4[b, 0][:, None])     # orient a, compare with stored b
+    dp2 = hamming(phash_d4[b], phash_d4[a, 0][:, None])     # orient b, compare with stored a
+    g1, g2 = dp1.argmin(1), dp2.argmin(1)
+    r = np.arange(len(a))
+    dd1 = hamming(dhash_d4[a, g1], dhash_d4[b, 0])
+    dd2 = hamming(dhash_d4[b, g2], dhash_d4[a, 0])
+    use1 = dp1[r, g1] <= dp2[r, g2]
+    return (np.where(use1, dp1[r, g1], dp2[r, g2]), np.where(use1, dd1, dd2), np.where(use1, g1, g2))
