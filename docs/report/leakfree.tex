@@ -1,0 +1,619 @@
+% LeakFree: project documentation (CS251 Design & Analysis of Algorithms)
+% Build:  cd docs/report && tectonic leakfree.tex        (or: latexmk -pdf leakfree.tex)
+%         the committed PDF is a copy of the output: LeakFree_documentation.pdf
+% Figures: python docs/report/make_figures.py  (regenerates figures/*.pdf from committed data)
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,booktabs,multirow,tabularx,microtype}
+\usepackage[table]{xcolor}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+% many figures: let LaTeX put more of them on each page instead of queueing them at the end
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@dblfptop}{0pt}\makeatother % float-only pages: top-aligned
+
+\definecolor{train}{HTML}{2A78D6}
+\definecolor{test}{HTML}{4A3AA7}
+\definecolor{leak}{HTML}{E34948}
+\definecolor{good}{HTML}{1BAF7A}
+\definecolor{inkthree}{HTML}{87857E}
+\definecolor{soft}{HTML}{F2F0EA}
+\definecolor{nust}{HTML}{0B3C6E}
+
+\newcommand{\livedemo}{\href{https://leak-free-imaging-splits.vercel.app/}{\nolinkurl{leak-free-imaging-splits.vercel.app}}}
+\newcommand{\repo}{\href{https://github.com/Khubaib-Ahmed7/Leak-Free-Imaging-splits}{\nolinkurl{github.com/Khubaib-Ahmed7/Leak-Free-Imaging-splits}}}
+
+% "Key idea" box: one plain-language sentence per method
+\newtcolorbox{keyidea}{enhanced, colback=soft, colframe=train, boxrule=0pt, leftrule=2.5pt, arc=0pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, fontupper=\small, before skip=6pt, after skip=6pt,
+  title={\textbf{Key idea}}, coltitle=train, attach title to upper={\ \ }}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+
+% ============================================================== cover page
+\begin{titlepage}
+\centering
+\includegraphics[width=0.92\textwidth]{nust_logo.jpg}\par
+\vspace{2.6cm}
+{\large\color{inkthree} PROJECT DOCUMENTATION\par}
+\vspace{0.6cm}
+{\fontsize{46}{50}\selectfont\bfseries LeakFree\par}
+\vspace{0.5cm}
+{\Large Finding Hidden Duplicate Scans Before They Leak into the Test Set\par}
+\vspace{1.6cm}
+{\large CS251: Design \& Analysis of Algorithms\par}
+\vspace{0.2cm}
+{\large BSCS-13 D \quad$|$\quad Fall 2026\par}
+\vspace{1.2cm}
+{\large Submitted To: Maryam Sajjad\par}
+\vspace{1.0cm}
+{\large\bfseries Group Members\par}
+\vspace{0.3cm}
+\begin{tabular}{@{}p{6cm}p{3cm}@{}}
+\toprule
+\textbf{Name} & \textbf{CMS} \\ \midrule
+Arham Ali & 477833 \\
+{[Second member name]} & {[CMS]} \\
+{[Third member name]} & {[CMS]} \\ \bottomrule
+\end{tabular}\par
+\vfill
+{\small Live demo: \livedemo \\[2pt] Code: \repo\par}
+\vspace{0.6cm}
+{\large December 2026\par}
+\end{titlepage}
+
+% ============================================================== title block
+\title{LeakFree: Finding Hidden Duplicate Scans\\ Before They Leak into the Test Set}
+\author{\IEEEauthorblockN{CS251 Design \& Analysis of Algorithms, BSCS-13 D}
+\IEEEauthorblockA{School of Electrical Engineering and Computer Science, NUST\\
+Live demo: \livedemo}}
+\maketitle
+
+\begin{abstract}
+Public medical image datasets often contain the same scan more than once, saved under different file names. When such
+a dataset is split into training and test sets, copies can land on both sides and inflate the reported accuracy.
+LeakFree finds these copies with exact hashing and with perceptual fingerprints that survive re-saving, resizing,
+rotation and mirroring. A multi-index hashing search finds close fingerprints, a second fingerprint confirms each match,
+and union-find merges the matches into groups. On the Brain Tumor MRI dataset we confirm 19,993 duplicate pairs, and
+1,038 of the 1,311 test scans (79.2\%) have a copy in training. Searching the whole dataset takes 0.112\,s, about
+29 times faster than brute force. The leak-free split itself is future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+data leakage, perceptual hashing, Hamming distance, multi-index hashing, union-find, duplicate detection
+\end{IEEEkeywords}
+
+% ============================================================== 1
+\section{Introduction}
+A diagnostic model is judged on a test set it has never seen. That judgement fails when the test set contains scans
+the model trained on. Public medical datasets are often merged from older collections, and the same scan can appear
+several times: re-saved, resized, rotated or mirrored, under different file names. A split then puts one copy in
+training and another in test. The result is \emph{data leakage}: the model is rewarded for remembering a scan, not for
+recognising a tumour.
+
+Figure~\ref{fig:pairs} shows two pairs from the dataset we studied. The second pair is the same scan in another
+orientation. A plain image fingerprint places it 32 bits apart, about as far as two unrelated scans, and our
+orientation search places it 0 bits apart. Figure~\ref{fig:leakweb} shows how widespread the problem is.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\columnwidth]{fig_leaking_pairs.png}
+\caption{Two leaking pairs from the Brain Tumor MRI dataset. Left: a training scan and a test scan with identical
+pixels. Right: the same scan in another orientation.}
+\label{fig:pairs}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{web_leak_web.jpg}
+\caption{Real leaks in the official split. Each red thread joins a training scan (left) to a copy of the same scan in
+the ``unseen'' test set (right); dashed threads are rotated or mirrored copies. Thirteen of these 40 randomly drawn
+scans are linked. (Screenshot from the web app.)}
+\label{fig:leakweb}
+\end{figure*}
+
+Finding every such pair is an algorithmic problem. Checking all pairs works for 7,023 scans, but its cost grows with
+the square of the number of scans: our brute-force search needs 16.4\,s for 100,000 fingerprints. We therefore compare
+three exact search methods and measure them.
+
+LeakFree has three goals: find every hidden copy, group copies of copies, and build train/test splits in which every
+group stays on one side. The first two are implemented and the split is planned (Section~\ref{sec:future}). The core
+algorithms are written from scratch. FAISS and imagehash are used only to check our results.
+
+\begin{table}[t]
+\centering
+\caption{Key terms used in this report}
+\label{tab:terms}
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\bfseries}p{2.05cm}X@{}}
+\toprule
+Fingerprint & 64 bits that summarise what a scan looks like (pHash or dHash). \\
+Hamming distance & Number of the 64 bit positions where two fingerprints differ (0 = identical, $\approx$32 = unrelated). \\
+Radius $r$ & Largest distance still counted as ``the same scan''; we use $r=4$. \\
+Orientation (D4) & One of the 8 ways to turn or mirror a square image. \\
+Leak & A duplicate pair with one scan in training and the other in test. \\
+Group & Scans connected by duplicate pairs; it must stay on one side of the split. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================== 2
+\section{Dataset}
+We use Brain Tumor MRI~\cite{nickparvar}, a Kaggle dataset of 7,023 scans in four classes: glioma, meningioma, no
+tumour and pituitary. The official split has 5,712 training and 1,311 test scans (Table~\ref{tab:data}). The dataset
+was assembled from three older public collections (figshare, SARTAJ and Br35H), which is how copies entered it. Its
+7,023 scans form 24,657,753 pairs.
+
+\begin{table}[t]
+\centering
+\caption{Official split of the Brain Tumor MRI dataset}
+\label{tab:data}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Train & Test & Total \\ \midrule
+glioma & 1,321 & 300 & 1,621 \\
+meningioma & 1,339 & 306 & 1,645 \\
+no tumour & 1,595 & 405 & 2,000 \\
+pituitary & 1,457 & 300 & 1,757 \\ \midrule
+\textbf{total} & \textbf{5,712} & \textbf{1,311} & \textbf{7,023} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================== 3
+\section{Method}
+Figure~\ref{fig:pipeline} shows the pipeline. Solid boxes are implemented and dashed boxes are planned.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_pipeline.png}
+\caption{The LeakFree pipeline. Solid boxes are implemented. Dashed boxes are planned: embeddings would add candidates
+for crops and tilts, and the leak-free split and the impact measurement would follow the groups.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Exact copies}
+The problem is to find scans with identical pixels. We decode each file, take a 128-bit BLAKE2b digest of the pixels
+and group scans with equal digests in a hash table. Hashing decoded pixels instead of file bytes makes the key
+independent of how the file was encoded. The table costs $O(n)$ expected time, and sorting the digests gives the same
+groups in $O(n\log n)$. This does not contradict the $\Omega(n\log n)$ lower bound for element
+distinctness~\cite{benor}, which holds for algebraic decision trees; hashing uses a different model and an
+expected-time bound. The chance that any two different images collide is at most $n^2/2^{129}$. On the dataset, exact
+grouping takes 4\,ms.
+
+\begin{keyidea}
+Turn every scan into a short code; two scans with the same code are the same picture, and a hash table puts them in the
+same bucket without comparing every pair.
+\end{keyidea}
+
+\subsection{Perceptual fingerprints}
+Re-saved or resized copies need a fingerprint that changes little when the image changes little. The
+pHash~\cite{zauner} shrinks the scan to a $32\times32$ grayscale thumbnail and takes its two-dimensional discrete cosine
+transform (DCT), which rewrites the thumbnail as a sum of waves of increasing frequency (Fig.~\ref{fig:dct}). We keep the
+$8\times8$ block of lowest frequencies, compare each coefficient with the median of the 64 and write one bit per
+coefficient (Fig.~\ref{fig:phash}). The dHash shrinks the scan to $9\times8$ pixels and records, for each pixel, whether
+its right neighbour is brighter: again 64 bits. Two fingerprints are compared by their Hamming distance, the number of
+bit positions where they differ (Fig.~\ref{fig:hamming}). Our implementations are bit-identical to the imagehash library
+on 200 of 200 test images. Every pHash has exactly 32 ones, so pHash distances are always even:
+$H(a,b)=|a|+|b|-2|a\wedge b| = 64-2|a\wedge b|$. In our tests a JPEG re-save moves the pHash by 2 bits and a resize by 0.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_phash_steps.png}
+\caption{From a scan to 64 bits. The red square marks the $8\times8$ lowest frequencies. Each of those 64 values is
+compared with their median (blue above, red below), which gives the bit grid on the right (black is 1).}
+\label{fig:phash}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{dct_basis.pdf}
+\caption{The 64 DCT wave patterns kept by pHash. The top-left patterns are slow waves that describe the coarse layout of
+a scan; the thumbnail is written as a weighted sum of such waves, and the 64 weights become the 64 bits.}
+\label{fig:dct}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{hamming_compare.pdf}
+\caption{Hamming distance in practice, on a real scan. Red outlines mark the bits that differ from the original's
+fingerprint. A JPEG re-save changes 2 of 64 bits; a mirrored copy changes about half of them unless all eight
+orientations are tried (D4 distance 0, Section~\ref{sec:d4}); another patient's scan of the same tumour type is far away
+either way.}
+\label{fig:hamming}
+\end{figure*}
+
+\begin{keyidea}
+Shrink the scan until only its overall layout is left and describe that layout with 64 yes/no answers. Copies give
+almost the same answers; different scans disagree on about half of them.
+\end{keyidea}
+
+\subsection{Rotations and mirrors}\label{sec:d4}
+A fingerprint changes completely when the scan is flipped: a mirrored copy is 30 bits away and a $90^\circ$ rotation is
+26 bits away. The eight orientations of a square image, four rotations with or without a mirror, form the group $D_4$.
+We store one code per scan and query with all eight orientations of each scan (Algorithm~\ref{alg:d4},
+Fig.~\ref{fig:d4}). That makes eight range searches and leaves the index size unchanged. A single canonical code, such
+as the smallest of the eight, would keep equal images equal but lose closeness, because an edited copy can pick a
+different orientation. The price of our choice is eight chances for a chance match, which is one reason for the
+confirmation step. In our example pair, a plain distance of 36 drops to 0 at a $180^\circ$ rotation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{d4_orientations.pdf}
+\caption{A real test scan in all eight orientations, compared with its training copy (left). Only the $180^\circ$
+rotation matches (distance 0, green); every other orientation looks unrelated (26--36 bits).}
+\label{fig:d4}
+\end{figure*}
+
+\begin{algorithm}[t]
+\caption{Orientation-invariant duplicate search}
+\label{alg:d4}
+\begin{algorithmic}[1]
+\Require pHash and dHash codes $P_g[i], D_g[i]$ of scan $i$ in orientation $g\in D_4$; radii $r=4$, $r_d=4$
+\Ensure confirmed duplicate pairs $E$
+\State $E\gets\emptyset$
+\For{$g$ \textbf{in} the 8 orientations of $D_4$}
+  \For{each $(i,j)$ with $H(P_g[i],P_{\mathrm{id}}[j])\le r$} \Comment{MIH range search}
+    \If{$H(D_g[i],D_{\mathrm{id}}[j])\le r_d$} \Comment{second fingerprint agrees}
+      \State $E\gets E\cup\{\{i,j\}\}$
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return $E\,\cup$ pixel-identical pairs
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Hamming range search}
+The task is to find all pairs of codes within Hamming distance $r$. We implemented three exact methods. Blocked brute
+force compares every pair with an XOR and a popcount, which costs $\Theta(n^2)$ for any $r$. A BK-tree~\cite{bktree}
+stores the codes in a metric tree and skips subtrees by the triangle inequality, so it is exact, but its worst case is
+$O(n)$ per query. Figure~\ref{fig:bktree} shows why that worst case is the normal case for 64-bit fingerprints.
+Multi-index hashing (MIH)~\cite{mih} cuts each 64-bit code into $m$ pieces and keeps one table per piece
+(Algorithm~\ref{alg:mih}). Figure~\ref{fig:pigeon} shows why it cannot miss a pair.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{bktree_window.pdf}
+\caption{Why the BK-tree barely prunes. Children of a node are labelled by their distance $\ell$ to it, and a query at
+distance $d$ must enter every child with $|\ell-d|\le r$ (orange). Distances between random 64-bit codes follow a
+binomial distribution around 32 with standard deviation 4, so already at $r=4$ about three quarters of all subtrees must be
+visited.}
+\label{fig:bktree}
+\end{figure*}
+
+\textbf{Claim.} If two codes differ in at most $r$ bits, some piece of them differs in at most $\lfloor r/m\rfloor$ bits.
+
+\textbf{Proof.} The pieces partition the 64 positions, so the distance between the codes is the sum of the distances
+between their pieces. If every piece differed in at least $\lfloor r/m\rfloor+1$ bits, the sum would be at least
+$m(\lfloor r/m\rfloor+1)$, which is larger than $r$. So some piece differs in at most $\lfloor r/m\rfloor$ bits.
+\hfill$\blacksquare$
+
+A query therefore looks up, in every table, all piece values within $\lfloor r/m\rfloor$ bits of its own piece, checks
+the full distance of each candidate, and returns exactly the pairs within $r$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_pigeonhole.png}
+\caption{Illustration of the pigeonhole argument (a fixed example, not measured data). Two 64-bit codes differ in
+$r=6$ positions (red), spread as $2+2+2+0$ over $m=4$ pieces. Piece 4 differs in $0\le\lfloor 6/4\rfloor=1$ bits, so an
+exact lookup of that piece finds the pair.}
+\label{fig:pigeon}
+\end{figure*}
+
+\begin{algorithm}[t]
+\caption{Multi-index hashing range query}
+\label{alg:mih}
+\begin{algorithmic}[1]
+\Require query $q$, radius $r$, tables $T_1..T_m$ indexing pieces of all stored codes
+\Ensure all stored codes $c$ with $H(q,c)\le r$
+\State $r'\gets\lfloor r/m\rfloor$;\quad $C\gets\emptyset$
+\For{$j\gets1$ \textbf{to} $m$}
+  \For{each mask $\mu$ with $\mathrm{popcount}(\mu)\le r'$}
+    \State $C\gets C\cup T_j[\,q_j\oplus\mu\,]$ \Comment{one bucket lookup}
+  \EndFor
+\EndFor
+\State \Return $\{c\in C : H(q,c)\le r\}$ \Comment{verify candidates}
+\end{algorithmic}
+\end{algorithm}
+
+Long pieces make a query probe many buckets, and short pieces fill the buckets with chance candidates, so a cost model
+picks $m$ to minimise probes $\times\log_2 n$ plus expected candidates
+$\sum_j n\sum_{i\le r'}\binom{s_j}{i}/2^{s_j}$ for pieces of $s_j$ bits (Fig.~\ref{fig:mihcost}). The tests check that
+all three methods return identical pair sets for $r=0$ to 10 on 20,000 codes. The file \texttt{report/proofs.md} also
+proves that union by rank bounds tree height by $\log_2 n$, that BK-tree pruning is exact, and that leak-free splitting
+is NP-hard by reduction from PARTITION (Section~\ref{sec:np}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{mih_cost.pdf}
+\caption{Choosing the number of pieces $m$ ($n=100{,}000$, $r=6$). Few long pieces need many lookups; many short pieces
+return many chance candidates. The predicted candidate counts match the measured ones, and the cost model's choice
+$m=4$ was also the fastest $m$ measured.}
+\label{fig:mihcost}
+\end{figure}
+
+\begin{keyidea}
+Cut each fingerprint into a few pieces. If two fingerprints are nearly equal, at least one piece must match (almost)
+exactly, and an exact match is a single table lookup instead of a comparison with every stored scan.
+\end{keyidea}
+
+\subsection{Confirmation}
+The search returns candidates, not duplicates, because a pHash match within a few bits can happen by chance. We count
+a pHash+D4 match within 4 bits only if the dHash of the same pair, in the same orientation, also agrees within 4 bits.
+The two hashes look at different features, low-frequency shape and local brightness gradient, so a chance match has to
+happen twice. At $r=4$ the sweep lists 23,605 candidate pairs and 19,993 confirmed pairs. We chose these radii by
+inspecting the sweep in Fig.~\ref{fig:sweep}a and the distance distributions in Fig.~\ref{fig:hist}, so they are
+provisional. Figure~\ref{fig:dist} shows what scan pairs at different distances look like.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{distance_strip.pdf}
+\caption{What a Hamming distance looks like: real random pairs from the dataset at increasing pHash distance. At
+distance 0--4 the two images are the same scan; at 8--16 they are similar slices of different scans; at 32 they are
+unrelated. This is why the radius must stay small.}
+\label{fig:dist}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{nn_hist.pdf}
+\caption{Distances between 199,972 random pairs of scans (gray) and from each of the 7,023 scans to its closest other
+scan (blue). Random pairs cluster around 32 bits; a large share of scans has a twin within 4 bits.}
+\label{fig:hist}
+\end{figure}
+
+\subsection{Grouping}
+Copies of copies form groups, so we merge the confirmed pairs with union-find (Algorithm~\ref{alg:uf},
+Fig.~\ref{fig:uf}). This structure keeps a partition of the scans and supports \emph{find} (which group is this scan in)
+and \emph{union} (merge two groups). Union by rank hangs the shorter tree under the taller one and bounds tree height by
+$\log_2 n$, and path compression flattens a tree on every find. Together they cost $O(k\,\alpha(n))$ amortized time for
+$k$ operations~\cite{tarjan}, where $\alpha$ is the inverse Ackermann function. On the dataset the merge takes 9\,ms and
+produces 1,837 groups (Fig.~\ref{fig:groups}).
+
+\begin{algorithm}[t]
+\caption{Union-find with union by rank and path compression}
+\label{alg:uf}
+\begin{algorithmic}[1]
+\Function{Find}{$x$}
+  \If{$\mathit{parent}[x]\ne x$} $\mathit{parent}[x]\gets$ \Call{Find}{$\mathit{parent}[x]$} \EndIf
+  \State \Return $\mathit{parent}[x]$ \Comment{path compression}
+\EndFunction
+\Function{Union}{$a,b$}
+  \State $r_a\gets$ \Call{Find}{$a$};\quad $r_b\gets$ \Call{Find}{$b$}
+  \If{$r_a=r_b$} \Return \EndIf
+  \If{$\mathit{rank}[r_a]<\mathit{rank}[r_b]$} swap $r_a,r_b$ \EndIf
+  \State $\mathit{parent}[r_b]\gets r_a$ \Comment{union by rank}
+  \If{$\mathit{rank}[r_a]=\mathit{rank}[r_b]$} $\mathit{rank}[r_a]\gets\mathit{rank}[r_a]+1$ \EndIf
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  nd/.style={circle,draw=inkthree,thick,minimum size=6.5mm,inner sep=0pt,font=\small},
+  rt/.style={nd,draw=train,fill=train!10},
+  ptr/.style={-{Latex[length=2mm]},thick,inkthree},
+  new/.style={-{Latex[length=2mm]},thick,good,dashed}]
+% (a) union by rank
+\node[font=\footnotesize\bfseries,anchor=west] at (-0.4,2.15) {(a) union by rank};
+\node[rt] (a) at (0.6,1.4) {$a$}; \node[nd] (b) at (0.1,0.4) {$b$}; \node[nd] (c) at (1.1,0.4) {$c$};
+\node[nd] (d) at (0.1,-0.6) {$d$};
+\draw[ptr] (b)--(a); \draw[ptr] (c)--(a); \draw[ptr] (d)--(b);
+\node[rt] (e) at (2.5,0.4) {$e$}; \node[nd] (f) at (2.5,-0.6) {$f$}; \draw[ptr] (f)--(e);
+\draw[new] (e) to[bend right=25] node[above right,font=\scriptsize,good]{link} (a);
+\node[font=\scriptsize,inkthree] at (0.6,1.95) {rank 2}; \node[font=\scriptsize,inkthree] at (2.95,0.85) {rank 1};
+% (b) path compression
+\node[font=\footnotesize\bfseries,anchor=west] at (4.0,2.15) {(b) path compression};
+\node[rt] (r) at (5.2,1.4) {$r$}; \node[nd] (x) at (4.5,0.4) {$x$}; \node[nd] (y) at (4.5,-0.6) {$y$};
+\node[nd] (z) at (4.5,-1.6) {$z$};
+\draw[ptr] (x)--(r); \draw[ptr] (y)--(x); \draw[ptr] (z)--(y);
+\draw[new] (z) to[bend right=40] (r); \draw[new] (y) to[bend right=25] (r);
+\node[font=\scriptsize,good,align=left,anchor=west] at (5.5,-0.6) {after \textsc{Find}$(z)$:\\$y,z$ point to $r$};
+\end{tikzpicture}
+\caption{The two tricks behind union-find. (a) The shorter tree ($e$, rank 1) is linked under the taller one ($a$,
+rank 2), so trees stay at most $\log_2 n$ high. (b) A \textsc{Find} re-points every node on its path straight to the
+root (green), so later finds are almost free.}
+\label{fig:uf}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{web_groups.jpg}
+\caption{Real duplicate groups from the dataset, laid out by a force simulation. Blue frames are training scans,
+violet frames are test scans; groups that contain both (red halo, ``LEAK'') cannot be split without leaking.
+(Screenshot from the web app.)}
+\label{fig:groups}
+\end{figure*}
+
+% ============================================================== 4
+\section{Complexity summary}
+Table~\ref{tab:complexity} lists the building blocks ($n$ scans, $P$ pixels per image, $B$ rows per brute-force block,
+$k$ union-find operations). Only hashing and union-find are close to linear, so search is the bottleneck, and
+Section~\ref{sec:results} shows that constant factors decide the ranking at our sizes.
+
+\begin{table*}[t]
+\centering
+\caption{Complexity of the building blocks}
+\label{tab:complexity}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Algorithm & Technique & Time & Space & Guarantee \\ \midrule
+Hash buckets & hash table of digests & $O(n)$ expected & $O(n)$ & exact up to collisions \\
+Sort and scan & argsort of digests & $O(n\log n)$ & $O(n)$ & exact \\
+pHash, dHash & resize, DCT or differences & $O(P)$ per image & 64 bits per scan & bit-identical to imagehash \\
+Hamming distance & XOR and popcount & $O(1)$ per pair & $O(1)$ & exact \\
+D4 expansion & 8 orientation queries & $8\times$ search cost & unchanged & flips, rotations \\
+Brute force & blocked all pairs & $\Theta(n^2)$ & $O(Bn)$ & exact, ground truth \\
+BK-tree & metric tree & $O(n)$ per query & $O(n)$ & exact \\
+Multi-index hashing & $m$ tables, pigeonhole & probes$\cdot\log n$ + candidates & $O(mn)$ & exact for every $m$ \\
+Union-find & rank, path compression & $O(k\,\alpha(n))$ amortized & $O(n)$ & exact groups \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+% ============================================================== 5
+\section{Results}\label{sec:results}
+\subsection{Findings on the official split}
+The pipeline confirms 19,993 duplicate pairs among the 7,023 scans, and 7,152 of them cross the train/test line. 1,038
+of the 1,311 test scans (79.2\%) have a copy in training. Figure~\ref{fig:sweep}b splits the crossing pairs by how they
+were found: 365 are pixel-identical, 1,559 are near-identical and 5,228 (73\%) appear only after a rotation or mirror, so
+a plain pHash would have missed them. Figure~\ref{fig:gallery} shows examples of each kind. The pairs form 1,837
+duplicate groups covering 5,619 scans, and the largest group has 74 scans. The matches are confirmed by two independent
+fingerprints but were not reviewed by a radiologist.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_sweep_kinds.png}
+\caption{(a) Pairs found at each pHash radius, with the chosen $r=4$. Candidates keep growing while confirmed pairs
+level off. (b) The 7,152 pairs that cross the train/test line, by how they were found.}
+\label{fig:sweep}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{leak_gallery.pdf}
+\caption{Leaking pairs from the official split, four of each kind: the training copy (blue frame) next to the test copy
+(violet frame). Row 3 shows copies that differ only by a rotation or mirror.}
+\label{fig:gallery}
+\end{figure*}
+
+\subsection{Search performance}
+On the real dataset, searching all 7,023 fingerprints in eight orientations takes 0.112\,s with MIH and 3.20\,s by brute
+force, about 29 times faster with the same output (Fig.~\ref{fig:race}). Union-find takes 9\,ms and exact grouping
+4\,ms. Hashing takes about 23\,ms per image, more than any later step.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{web_search_race.png}
+\caption{The all-pairs search on the real dataset as a pair matrix (each square is a block of about $70\times70$ scan
+pairs). Brute force (left) compares every pair; MIH (right) jumps straight to the duplicates (red). Real timings,
+7,023 scans $\times$ 8 orientations.}
+\label{fig:race}
+\end{figure*}
+
+We also benchmarked the three methods on random 64-bit codes (benchmark E2: one Apple M2 laptop with 8\,GB of RAM, CPU
+only). At $n=100{,}000$ and $r=6$ (Fig.~\ref{fig:perf}a), brute force takes 16.4\,s, MIH with the cost-model choice of
+$m$ takes 0.55\,s, and MIH with $m=r+1$ takes 1.40\,s. The BK-tree was not run at this size because it needed 128\,s at
+$n=50{,}000$. FAISS, a C++ reference library, takes 1.48\,s (flat) and 0.18\,s (MultiHash). The fitted log-log slopes
+of time against $n$ are 1.83 for brute force, 1.91 for the BK-tree and 1.57 for MIH, whose slope is not a single
+exponent because the cost model changes $m$ as $n$ grows.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_search_perf.png}
+\caption{Search time on random 64-bit codes. (a) Time against $n$ at $r=6$; the numbers are fitted slopes, and the
+BK-tree stops at $n=50{,}000$. (b) Time against $r$ at $n=20{,}000$: brute force is flat, the BK-tree climbs and MIH
+stays lowest.}
+\label{fig:perf}
+\end{figure*}
+
+Figure~\ref{fig:perf}b fixes $n=20{,}000$ and varies $r$. Brute force stays between 0.71\,s and 0.88\,s for every $r$,
+because it compares all pairs regardless. The BK-tree grows from 0.044\,s at $r=0$ to 25.4\,s at $r=6$. Two random 64-bit
+codes are about 32 bits apart with a standard deviation of 4, so the triangle inequality prunes almost nothing and the
+tree degrades to a slow linear scan (Fig.~\ref{fig:bktree}). MIH stays under 0.08\,s up to $r=6$ and takes 0.34\,s at
+$r=10$. The cost model chose $m=4$ at $n=100{,}000$ and $r=6$, and 4 was also the fastest value measured ($m=3$ took
+2.6\,s and $m=5$ took 1.7\,s). Peak memory at $n=20{,}000$ and $r=6$ was 35.5\,MB for MIH, 4.9\,MB for the BK-tree and
+265.3\,MB for brute force, which holds one large block by design.
+
+Exact grouping taught us a lesson about constants. The $O(n)$ Python dictionary was 1.3 to 2.3 times slower than the
+$O(n\log n)$ NumPy sort at every size from $10^4$ to $10^6$, because the sort runs in compiled code. Asymptotic order
+describes growth, not speed at a given size.
+
+\subsection{Choosing the radius}
+Figure~\ref{fig:sweep}a sweeps the pHash radius from 0 to 12. Candidates grow from 10,753 at $r=0$ to 301,323 at
+$r=12$, about 28 times, while confirmed pairs level off between 10,592 and 25,050. That gap is the reason for the second
+fingerprint: at $r=12$ only 25,050 of 301,323 candidates survive confirmation. We chose $r=4$, where the confirmed curve
+has begun to flatten and the candidate curve has not yet turned steeply upward. From $r=4$ to $r=12$ the crossing pairs
+grow only from 7,152 to 8,695.
+
+% ============================================================== 6
+\section{Limitations and future work}\label{sec:future}
+The radii are provisional, and a single sweep on one dataset supports them. The 64-bit fingerprints also miss crops and
+small tilts: in our tests a 10\% crop moves the pHash by 18 bits after the orientation search and a 25\% crop by 24 bits,
+far outside $r=4$. The benchmark uses random codes, which are the worst case for the BK-tree, so its ranking need not
+carry over to real fingerprints, and every timing comes from one laptop. We have not yet measured how much the leakage
+inflates a model's accuracy.
+
+Milestones 3 to 8 are not built. They are neural embeddings with SimHash~\cite{simhash} locality-sensitive hashing and an
+HNSW index, to catch crops and small tilts; a random-sampling test for whether any duplicates exist; a Kruskal-style
+threshold sweep that chooses the radius without labels; the balanced leak-free split, with greedy, Karmarkar--Karp,
+subset-sum dynamic programming and CP-SAT solvers; a Dinic max-flow separator for groups too large for one side; and a
+measurement of the actual accuracy inflation. The split is NP-hard (Section~\ref{sec:np}), so we plan several methods.
+
+\subsection{Why the leak-free split is hard}\label{sec:np}
+Every group must go to train or test as a whole, and both sides must keep their target sizes. Even the simplest case,
+two sides, one class and an exact 50/50 split, is the PARTITION problem: given group sizes $a_1,\dots,a_c$, can they be
+divided into two halves with equal sums? A polynomial algorithm for exact leak-free splitting would therefore solve
+PARTITION, which is NP-complete. A subset-sum dynamic program over reachable sums solves small instances exactly in
+$O(c\cdot N)$ time for $N=\sum a_i$, which is only pseudo-polynomial; with $k$-fold cross-validation and $k$ part of the
+input the problem reduces from 3-PARTITION and is NP-hard in the strong sense. The web app shows the
+difference between a quick greedy guess and the exact answer (Fig.~\ref{fig:webapp}a).
+
+
+
+% ============================================================== 7
+\section{Reproducing the results}
+The Python package has 147 fast automated tests (11 need the optional faiss-cpu) and 8 slow exhaustive checks. The
+commands below reproduce the results and start the web app, which explains the pipeline in 13 interactive chapters and
+has a \emph{Test an image} page that fingerprints a scan in the browser and searches all 7,023 scans
+(Fig.~\ref{fig:webapp}b). The web app is deployed at \livedemo{} and the code is at \repo.
+
+\begin{tcolorbox}[colback=soft,colframe=soft,arc=1pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\footnotesize\ttfamily]
+pip install -r requirements.txt \&\& pip install -e .\\
+pytest\\
+python scripts/01\_download.py brain\_mri --mirror hf\\
+python scripts/08\_bench.py e2\\
+python scripts/10\_build\_story.py\\
+python docs/report/make\_figures.py\\
+cd web \&\& npm install \&\& npm run dev
+\end{tcolorbox}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.52\textwidth}\centering
+\includegraphics[width=\linewidth]{web_balance.png}\\[2pt]
+{\footnotesize (a) The PARTITION puzzle. Groups of sizes 3, 3, 2, 2, 2 must be split 6/6. Greedy (largest group first, to
+the lighter side) ends 7/5; the exact subset-sum program finds $3+3$ vs $2+2+2$.}\label{fig:balance}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\textwidth}\centering
+\includegraphics[width=\linewidth]{web_test_page.jpg}\\[2pt]
+{\footnotesize (b) The \emph{Test an image} page: a scan is fingerprinted in the browser (bit-identical to the Python
+pipeline on 192 hashes), searched against all 7,023 scans in eight orientations, and the closest matches are shown with
+their split.}\label{fig:testpage}
+\end{minipage}
+\caption{Two pages of the web app (\livedemo).}
+\label{fig:webapp}
+\end{figure*}
+
+% ============================================================== references
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{nickparvar} M.~Nickparvar, ``Brain Tumor MRI Dataset,'' Kaggle, 2021. [Online]. Available:
+\url{https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset}
+\bibitem{benor} M.~Ben-Or, ``Lower bounds for algebraic computation trees,'' in \emph{Proc. 15th Annu. ACM Symp. Theory
+Comput. (STOC)}, Boston, MA, USA, 1983, pp.~80--86.
+\bibitem{zauner} C.~Zauner, ``Implementation and benchmarking of perceptual image hash functions,'' M.S. thesis, Upper
+Austria Univ. Appl. Sci., Hagenberg, Austria, 2010.
+\bibitem{bktree} W.~A. Burkhard and R.~M. Keller, ``Some approaches to best-match file searching,'' \emph{Commun. ACM},
+vol.~16, no.~4, pp.~230--236, Apr. 1973.
+\bibitem{mih} M.~Norouzi, A.~Punjani, and D.~J. Fleet, ``Fast search in Hamming space with multi-index hashing,'' in
+\emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Providence, RI, USA, 2012, pp.~3108--3115.
+\bibitem{tarjan} R.~E. Tarjan, ``Efficiency of a good but not linear set union algorithm,'' \emph{J. ACM}, vol.~22,
+no.~2, pp.~215--225, Apr. 1975.
+\bibitem{simhash} M.~S. Charikar, ``Similarity estimation techniques from rounding algorithms,'' in \emph{Proc. 34th
+Annu. ACM Symp. Theory Comput. (STOC)}, Montr\'eal, QC, Canada, 2002, pp.~380--388.
+\end{thebibliography}
+
+\end{document}
