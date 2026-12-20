@@ -9,6 +9,7 @@ import { Findings, Fix } from "./chapters/Findings.jsx";
 import { Appendix, Roadmap } from "./chapters/Roadmap.jsx";
 import { useActiveSection, useScrollProgress } from "./lib/hooks.js";
 import TestPage from "./TestPage.jsx";
+import { ErrorBoundary } from "./components/ui.jsx";
 
 const routeOf = () => (window.location.hash.startsWith("#/test") ? "test" : "story");
 
@@ -57,12 +58,22 @@ export default function App() {
   }, [S, route]);
 
   if (err) return (
-    <div style={{ padding: 48, maxWidth: 680 }}>
-      <h2>Data not found</h2>
-      <p>Build it first: <code>python scripts/10_build_story.py</code> (writes <code>web/public/data/story.json</code>). Error: {err}</p>
+    <div className="fatal" role="alert">
+      <h2>The analysis data could not be loaded</h2>
+      <p>The page reads its numbers from <code>web/public/data/story.json</code>. If that file is missing, rebuild it with
+        {" "}<code>python scripts/10_build_story.py</code> (needs the Brain Tumor MRI dataset). If you opened <code>index.html</code> straight
+        from disk, serve it instead: <code>npm run dev</code> or <code>npm run preview</code>.</p>
+      <p className="small muted">Error: {err}</p>
     </div>
   );
-  if (!S) return <div style={{ padding: 48 }} className="muted">Loading the dataset analysis…</div>;
+  if (!S) return <div className="loading" aria-live="polite"><div><div className="spinner" />Loading the dataset analysis…</div></div>;
+
+  const chapters = [
+    <Problem key="problem" S={S} />, <Pipeline key="pipeline" />, <Exact key="exact" S={S} />, <PHash key="phash" S={S} />,
+    <Compare key="compare" S={S} />, <D4 key="d4" S={S} />, <Search key="search" S={S} />, <Threshold key="threshold" S={S} />,
+    <Grouping key="grouping" S={S} />, <Findings key="findings" S={S} />, <Fix key="fix" S={S} />, <Roadmap key="roadmap" />,
+    <Appendix key="appendix" S={S} />,
+  ];
 
   return (
     <>
@@ -76,10 +87,18 @@ export default function App() {
           <a href="#top" className={route === "story" ? "on" : ""}>How it works</a>
           <a href="#/test" className={route === "test" ? "on" : ""}>Test an image</a>
         </nav>
-        <a className="btn" href="https://github.com/Khubaib-Ahmed7/Leak-Free-Imaging-splits" target="_blank" rel="noreferrer" style={{ padding: "6px 12px", fontSize: 14 }}>GitHub ↗</a>
+        <a className="btn gh" href="https://github.com/Khubaib-Ahmed7/Leak-Free-Imaging-splits" target="_blank" rel="noreferrer" style={{ padding: "6px 12px", fontSize: 14 }}>GitHub ↗</a>
         <div className="progress" style={{ width: `${progress * 100}%` }} />
       </header>
-      {route === "test" ? <TestPage S={S} /> : (
+      {route === "test" ? <ErrorBoundary><TestPage S={S} /></ErrorBoundary> : (<>
+      <div className="mtoc">
+        <select aria-label="Jump to chapter" value={active} onChange={(e) => {
+          document.getElementById(e.target.value)?.scrollIntoView({ behavior: "smooth" });
+          history.replaceState(null, "", `#${e.target.value}`);
+        }}>
+          {TOC.filter((x) => x.id).map((x) => <option key={x.id} value={x.id}>{String(x.n).padStart(2, "0")} · {x.t}</option>)}
+        </select>
+      </div>
       <div className="layout">
         <nav className="toc" aria-label="Chapters">
           {TOC.map((x, i) => x.group ? <h6 key={i} className={i ? "group" : ""}>{x.group}</h6> : (
@@ -93,26 +112,14 @@ export default function App() {
           </div>
         </nav>
         <main>
-          <Hero S={S} />
-          <Problem S={S} />
-          <Pipeline />
-          <Exact S={S} />
-          <PHash S={S} />
-          <Compare S={S} />
-          <D4 S={S} />
-          <Search S={S} />
-          <Threshold S={S} />
-          <Grouping S={S} />
-          <Findings S={S} />
-          <Fix S={S} />
-          <Roadmap />
-          <Appendix S={S} />
+          <ErrorBoundary><Hero S={S} /></ErrorBoundary>
+          {chapters.map((c) => <ErrorBoundary key={c.key}>{c}</ErrorBoundary>)}
           <footer className="small muted" style={{ padding: "40px 0" }}>
             LeakFree · Khubaib Ahmed · Design &amp; Analysis of Algorithms. Every figure is generated from the project's scripts and results files.
           </footer>
         </main>
       </div>
-      )}
+      </>)}
     </>
   );
 }
