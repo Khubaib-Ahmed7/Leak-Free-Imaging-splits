@@ -9,6 +9,7 @@ textColor = "#0b0b0b"
 
 [server]
 headless = true
+enableStaticServing = true   # serves app/static/story.html at /app/static/story.html
 runOnSave = true
 
 [browser]
