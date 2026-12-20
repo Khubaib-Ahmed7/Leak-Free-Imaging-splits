@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AlgoCard, BitGrid, Callout, Chapter, Figure, Proof, Scan } from "../components/ui.jsx";
 import { fmt } from "../lib/algo.js";
 import { STATIC, useInterval, useInView } from "../lib/hooks.js";
+import { Deep, DistanceSlider, SpinMatch, Takeaway } from "../components/visuals.jsx";
 
 /** One 2-D DCT basis pattern (u, v) on an 8×8 grid, drawn as SVG squares. */
 function Basis({ u, v, size = 64 }) {
@@ -31,11 +32,11 @@ export function PHash({ S }) {
   useInterval(() => setFill((f) => Math.min(64, f + 2)), 40, step === 4 && fill < 64);
   const ih = W.results.hash_vs_imagehash?.metrics;
   const steps = [
-    { t: "The scan", body: <>Any size, color or grayscale. This one is <b>{fmt(P.bytes)}</b> bytes of pixels. We want a short code that stays the same when the image is re-saved or resized, but differs for a different scan.</> },
-    { t: "Shrink to 32 × 32 gray", body: <>Convert to grayscale and resize to 32 × 32 with a Lanczos filter. Fine detail, JPEG noise and the original resolution are gone. Only the <b>layout</b> of light and dark survives.</> },
-    { t: "Frequencies (DCT)", body: <>The 2-D <b>discrete cosine transform</b> rewrites the 32 × 32 image as a weighted sum of wave patterns like the ones below. The weights in the <b>top-left corner</b> belong to the slow waves: the coarse shape of the scan.</> },
-    { t: "Keep the 8 × 8 corner", body: <>Keep only the 64 lowest-frequency weights. Blue = above their median, red = below. Edits like brightness, contrast and compression barely move these numbers.</> },
-    { t: "Threshold → 64 bits", body: <>Each weight becomes one bit: <b>1</b> if above the median, <b>0</b> if below. Because exactly half are above the median, every pHash has <b>exactly 32 ones</b> (true for {fmt(100 * W.phash_ones_always_32, 0)}% of the {fmt(S.dataset.n)} scans).</> },
+    { t: "The scan", body: <>{fmt(P.bytes)} bytes of pixels. Too much to compare directly.</> },
+    { t: "Shrink to 32 × 32 gray", body: <>Blur away the detail. Only the overall <b>layout</b> of light and dark is left.</> },
+    { t: "Frequencies (DCT)", body: <>Describe the picture as a mix of <b>wave patterns</b>. The slow waves (top-left) carry its shape.</> },
+    { t: "Keep the 8 × 8 corner", body: <>Keep the 64 strongest slow waves. Blue = above average, red = below.</> },
+    { t: "Threshold → 64 bits", body: <>Above average → black, below → white. That's the <b>fingerprint</b>: 8 bytes per scan.</> },
   ];
   const visual = [
     <Scan key="0" src={P.img} size={240} />,
@@ -58,9 +59,9 @@ export function PHash({ S }) {
     </div>,
   ];
   return (
-    <Chapter id="fingerprint" n={4} kicker="Step 2" stage="Stage 1 · Level 1" title="A 64-bit fingerprint that survives re-saving"
-      lede="Exact hashing breaks on the first JPEG re-save. A perceptual hash summarises what the image looks like, so near-identical images get near-identical codes.">
-      <Figure n="4.1" title="pHash, step by step, on a real scan from the dataset"
+    <Chapter id="fingerprint" n={4} kicker="Step 2" stage="Stage 1 · Level 1" title="A fingerprint of what the scan looks like"
+      lede="An exact code breaks if the scan is re-saved. A perceptual fingerprint captures what the scan looks like instead.">
+      <Figure n="4.1" title="From scan to fingerprint, on a real scan"
         right={<button className="btn" onClick={() => setPlay((p) => !p)}>{play ? "❚❚ Pause" : "▶ Play"}</button>}
         source={["src/leakfree/hashing/phash.py", "results/hash_vs_imagehash.json"]}>
         <div ref={ref}>
@@ -73,10 +74,12 @@ export function PHash({ S }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: 28, alignItems: "center", minHeight: 300 }}>
             <div style={{ display: "flex", justifyContent: "center" }} key={step} className="reveal in">{visual[step]}</div>
-            <div className="prose" style={{ fontSize: 16 }}><h3 style={{ marginTop: 0 }}>{step + 1}. {steps[step].t}</h3><p>{steps[step].body}</p></div>
+            <div><div className="kicker" style={{ color: "var(--ink-3)" }}>step {step + 1} of 5</div><h3 style={{ marginTop: 6 }}>{steps[step].t}</h3><p className="takeaway" style={{ fontSize: 19 }}>{steps[step].body}</p></div>
           </div>
         </div>
       </Figure>
+      <Deep>
+        <p className="small">Every pHash has exactly 32 ones (true for {fmt(100 * W.phash_ones_always_32, 0)}% of the {fmt(S.dataset.n)} scans), because the median splits the 64 values in half.</p>
       <div className="two">
         <AlgoCard name="pHash (DCT perceptual hash)" tags={["signal processing", "O(P) per image"]} file="src/leakfree/hashing/phash.py"
           problem="Map an image to 64 bits so that visually similar images get similar bit strings."
@@ -103,6 +106,7 @@ return pack_bits(L > m)       # 64 bits, MSB first`} />
           </div>
         </Figure>
       </div>
+      </Deep>
     </Chapter>
   );
 }
@@ -113,11 +117,10 @@ export function Compare({ S }) {
   const v = C.variants[k];
   const dup = (d) => d <= R;
   return (
-    <Chapter id="compare" n={5} kicker="Step 3" stage="Stage 1 · Level 1" title="Comparing two fingerprints: count the differing bits"
-      lede="The Hamming distance between two codes is the number of positions where they disagree. 0 means the same picture, about 32 means unrelated, like flipping 64 coins.">
-      <Figure n="5.1" title="Try it: one real scan against different kinds of copy"
-        caption={<>Red outlines mark the bits that differ. A pair counts as a duplicate when the distance is at most <b>r = {R}</b> (chosen in Chapter 8).
-          "+D4" is the best distance over all 8 rotations and mirror images (Chapter 6).</>}
+    <Chapter id="compare" n={5} kicker="Step 3" stage="comparing" title="Count the bits that differ"
+      lede="Lay two fingerprints on top of each other and count the squares that disagree.">
+      <Figure n="5.1" title="Try it: pick a kind of copy"
+        caption={<>Red outlines = bits that differ. ≤ {R} differing bits counts as the same scan.</>}
         source="scripts/10_build_story.py (copies made with src/leakfree/data/transforms.py)">
         <div className="chips" style={{ marginBottom: 18 }}>
           {C.variants.map((x, i) => <button key={i} className={`chip ${i === k ? "on" : ""}`} onClick={() => setK(i)}>{x.label}</button>)}
@@ -136,6 +139,10 @@ export function Compare({ S }) {
           </div>
         </div>
       </Figure>
+      <Takeaway>Re-saving, brightening or resizing changes only a couple of bits. A different patient changes about <b>half</b> of them.</Takeaway>
+      <h3>What does a distance look like?</h3>
+      <DistanceSlider ex={S.web.dist_examples} r={R} />
+      <Deep>
       <Figure n="5.2" title="What a 64-bit fingerprint can and cannot see" source="scripts/10_build_story.py">
         <table className="t">
           <thead><tr><th>copy</th><th>level</th><th style={{ textAlign: "right" }}>plain d</th><th style={{ textAlign: "right" }}>+D4 d</th><th>found at r = {R}?</th></tr></thead>
@@ -172,6 +179,7 @@ D = bitwise_count(A[:, None] ^ B[None, :])`} />
             They need the neural embeddings of Level 2 (planned).</Callout>
         </div>
       </div>
+      </Deep>
     </Chapter>
   );
 }
@@ -183,9 +191,13 @@ export function D4({ S }) {
   useInterval(() => setShown((s) => Math.min(9, s + 1)), 450, seen && shown < 9);
   const R = 175;
   return (
-    <Chapter id="d4" n={6} kicker="Step 4" stage="Stage 1 · Level 1" title="Rotated and mirrored copies"
-      lede="Turning a scan upside down or mirroring it scrambles its fingerprint completely. The dataset is full of such copies, so the search has to look at every orientation.">
-      <Figure n="6.1" title="A real pair from the dataset: query-side expansion finds it" source="scripts/10_build_story.py · src/leakfree/hashing/d4.py"
+    <Chapter id="d4" n={6} kicker="Step 4" stage="rotations & mirrors" title="Turn it around until it matches"
+      lede="A flipped or rotated copy has a completely different fingerprint. So we fingerprint every new scan in all 8 orientations.">
+      <SpinMatch F={F} r={S.web.params.radius} />
+      <Takeaway><b>{Math.round(100 * W.by_kind.flip / S.findings.cross_pairs)}%</b> of the leaks in this dataset are rotated or mirrored copies.
+        Without this step they would all be missed.</Takeaway>
+      <Deep>
+      <Figure n="6.1" title="All 8 orientations of the test scan and their distances" source="scripts/10_build_story.py · src/leakfree/hashing/d4.py"
         caption={<>{F.intro.replace(/<[^>]+>/g, "")} Fingerprinting the test scan in all 8 orientations (4 rotations × mirror) finds one at distance {F.best_d}.</>}>
         <div ref={ref} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 30, alignItems: "center" }}>
           <div className="cap"><div className="kicker" style={{ color: "var(--ink-3)" }}>{F.stored_label}</div><Scan src={F.stored} size={170} style={{ marginTop: 8 }} /></div>
@@ -229,6 +241,7 @@ return pairs (undirected, min distance)`} />
             rotation or mirror. Plain pHash would have missed {Math.round(100 * W.by_kind.flip / S.findings.cross_pairs)}% of the leaks.</Callout>
         </div>
       </div>
+      </Deep>
     </Chapter>
   );
 }
