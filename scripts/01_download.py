@@ -36,7 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from leakfree.config import load_config, resolve_path  # noqa: E402
+from leakfree.config import load_config, resolve_path, utf8_console  # noqa: E402
 from leakfree.data.loaders import medmnist_filename  # noqa: E402
 
 # Approximate sizes (MB) for datasets whose size we cannot query without credentials.
@@ -250,6 +250,7 @@ def list_datasets(cfg) -> None:
 
 
 def main() -> None:
+    utf8_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=["list", "medmnist", "brain_mri", "ham10000", "verify"])
     ap.add_argument("--flag", default="chestmnist", help="MedMNIST flag, e.g. chestmnist")

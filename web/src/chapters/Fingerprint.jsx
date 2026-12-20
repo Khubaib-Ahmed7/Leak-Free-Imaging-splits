@@ -39,11 +39,11 @@ export function PHash({ S }) {
     { t: "Threshold → 64 bits", body: <>Above average → black, below → white. That's the <b>fingerprint</b>: 8 bytes per scan.</> },
   ];
   const visual = [
-    <Scan key="0" src={P.img} size={240} />,
-    <img key="1" src={P.small} className="scan pix" style={{ width: 240, height: 240 }} alt="" />,
-    <div key="2" style={{ display: "flex", gap: 18, alignItems: "center" }}>
+    <Scan key="0" src={P.img} size={240} alt="A real scan from the dataset" />,
+    <img key="1" src={P.small} className="scan pix" style={{ width: 240, height: 240 }} alt="The scan shrunk to 32 by 32 gray pixels" />,
+    <div key="2" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18, alignItems: "center" }}>
       <div style={{ position: "relative" }}>
-        <img src={P.dct} className="pix" style={{ width: 240, height: 240, borderRadius: 10 }} alt="" />
+        <img src={P.dct} className="pix" style={{ width: 240, height: 240, borderRadius: 10 }} alt="DCT coefficients of the thumbnail" />
         <div style={{ position: "absolute", left: 0, top: 0, width: 60, height: 60, border: "3px solid var(--leak)", borderRadius: 4 }} />
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 64px)", gap: 8 }}>
@@ -72,7 +72,7 @@ export function PHash({ S }) {
               </button>
             ))}
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", gap: 28, alignItems: "center", minHeight: 300 }}>
+          <div className="pstage">
             <div style={{ display: "flex", justifyContent: "center" }} key={step} className="reveal in">{visual[step]}</div>
             <div><div className="kicker" style={{ color: "var(--ink-3)" }}>step {step + 1} of 5</div><h3 style={{ marginTop: 6 }}>{steps[step].t}</h3><p className="takeaway" style={{ fontSize: 19 }}>{steps[step].body}</p></div>
           </div>
@@ -93,7 +93,7 @@ m ← median(L)
 return pack_bits(L > m)       # 64 bits, MSB first`} />
         <Figure n="4.2" title="dHash: an even simpler fingerprint" caption="Shrink to 9 × 8 (shown contrast-stretched), then each bit answers one question: is the next pixel to the right brighter? 8 comparisons × 8 rows = 64 bits. We use dHash as an independent second opinion in Chapter 8."
           source="src/leakfree/hashing/dhash.py">
-          <div style={{ display: "flex", gap: 22, alignItems: "center", justifyContent: "center" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 22, alignItems: "center", justifyContent: "center" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(9, 22px)", gap: 2 }}>
               {(() => { // contrast-stretched for display only; the bits use the raw values
                 const flat = W.dhash.pixels.flat(), lo = Math.min(...flat), hi = Math.max(...flat);
@@ -125,7 +125,7 @@ export function Compare({ S }) {
         <div className="chips" style={{ marginBottom: 18 }}>
           {C.variants.map((x, i) => <button key={i} className={`chip ${i === k ? "on" : ""}`} onClick={() => setK(i)}>{x.label}</button>)}
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "auto auto 1fr", gap: 28, alignItems: "center" }}>
+        <div className="cmp-grid">
           <div className="cap"><Scan src={C.base} size={150} /><div style={{ margin: "8px 0" }}><b>original</b></div><BitGrid bits={C.base_bits} other={v.bits} size={14} /></div>
           <div className="cap"><Scan src={v.img} size={150} /><div style={{ margin: "8px 0" }}><b>{v.label}</b></div><BitGrid bits={v.bits} other={C.base_bits} size={14} /></div>
           <div style={{ display: "grid", gap: 14 }}>
@@ -199,10 +199,10 @@ export function D4({ S }) {
       <Deep>
       <Figure n="6.1" title="All 8 orientations of the test scan and their distances" source="scripts/10_build_story.py · src/leakfree/hashing/d4.py"
         caption={<>{F.intro.replace(/<[^>]+>/g, "")} Fingerprinting the test scan in all 8 orientations (4 rotations × mirror) finds one at distance {F.best_d}.</>}>
-        <div ref={ref} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 30, alignItems: "center" }}>
+        <div ref={ref} className="d4-grid">
           <div className="cap"><div className="kicker" style={{ color: "var(--ink-3)" }}>{F.stored_label}</div><Scan src={F.stored} size={170} style={{ marginTop: 8 }} /></div>
-          <div style={{ position: "relative", height: 2 * R + 130 }}>
-            <div className="cap" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)" }}>
+          <div className="d4-ring" style={{ position: "relative", height: 2 * R + 130 }}>
+            <div className="cap d4-center" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)" }}>
               <div className="kicker" style={{ color: "var(--ink-3)" }}>{F.query_label}</div>
               <Scan src={F.query} size={130} style={{ margin: "8px auto" }} />
               <div className="small">plain distance <b style={{ color: "var(--leak)" }}>{F.plain_d}</b> ✗</div>

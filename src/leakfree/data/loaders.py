@@ -105,7 +105,7 @@ def load_ham10000(root: str | Path) -> ImageDataset:
     file_of = {p.stem: p for p in root.rglob("*") if p.suffix.lower() in IMAGE_EXTS}
     ids, labels, groups, paths = [], [], [], []
     missing = 0
-    with open(metas[0], newline="") as f:
+    with open(metas[0], newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             p = file_of.get(row["image_id"])
             if p is None:

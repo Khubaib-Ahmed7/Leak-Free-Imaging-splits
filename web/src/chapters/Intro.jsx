@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Callout, Chapter, Figure, Reveal, Scan, Stat, Status } from "../components/ui.jsx";
-import { fmt, pct, secs } from "../lib/algo.js";
+import { fmt, pct } from "../lib/algo.js";
 import { useInView } from "../lib/hooks.js";
 import { Deep, LeakWeb, Takeaway } from "../components/visuals.jsx";
 
@@ -30,7 +30,7 @@ export function Hero({ S }) {
           {[H.a, H.b].map((x, i) => (
             <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8,
               transform: seen ? "none" : `translateX(${i ? 40 : -40}px)`, opacity: seen ? 1 : 0, transition: "all 1s cubic-bezier(.2,.7,.2,1)" }}>
-              <Scan src={x.img} size={230} />
+              <Scan src={x.img} size={230} className="hero-scan" alt={`${x.split === "train" ? "Training" : "Test"} scan ${x.id}`} />
               <Badge split={x.split} />
               <span className="tiny muted mono">{x.id}</span>
             </div>
@@ -106,7 +106,7 @@ export function Pipeline() {
   return (
     <Chapter id="pipeline" n={2} kicker="The map" title="The whole pipeline at a glance"
       lede="Cheap exact checks first, smarter ones only where needed. Click a stage to jump to it.">
-      <div ref={ref} style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0,1fr))", gap: 14, margin: "28px 0" }}>
+      <div ref={ref} className="stages">
         {STAGES.map((s, i) => (
           <a key={s.k} href={`#${s.ch}`} className="figure" style={{
             margin: 0, padding: 16, textDecoration: "none", color: "inherit", position: "relative",
@@ -135,4 +135,3 @@ export function Pipeline() {
   );
 }
 
-export { secs };

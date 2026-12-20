@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Component, useEffect, useRef } from "react";
 import { useCountUp, useInView } from "../lib/hooks.js";
 import { fmt } from "../lib/algo.js";
 
@@ -109,17 +109,47 @@ export function BitGrid({ bits, other, size = 18, highlight = true, dimFrom = 64
   );
 }
 
-export function Modal({ onClose, children }) {
+export function Modal({ onClose, label = "Details", children }) {
+  const box = useRef(null);
+  const close = useRef(onClose);
+  close.current = onClose;
   useEffect(() => {
-    const k = (e) => e.key === "Escape" && onClose();
+    const before = document.activeElement;
+    box.current?.focus();
+    const k = (e) => e.key === "Escape" && close.current();
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", k);
+      document.body.style.overflow = overflow;
+      before?.focus?.();
+    };
+  }, []);
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>{children}</div>
+      <div className="modal" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={box} onClick={(e) => e.stopPropagation()}>
+        <button className="modal-x" onClick={onClose} aria-label="Close">×</button>
+        {children}
+      </div>
     </div>
   );
+}
+
+/** Catches render errors so one broken figure shows a message instead of a blank page. */
+export class ErrorBoundary extends Component {
+  constructor(props) { super(props); this.state = { error: null }; }
+  static getDerivedStateFromError(error) { return { error }; }
+  componentDidCatch(error, info) { console.error(error, info?.componentStack); }
+  render() {
+    if (!this.state.error) return this.props.children;
+    if (this.props.fallback) return this.props.fallback(this.state.error);
+    return (
+      <div className="callout leak" role="alert">
+        <b>This part of the page failed to render.</b> {String(this.state.error?.message || this.state.error)}
+      </div>
+    );
+  }
 }
 
 export function Scan({ src, size = 120, style, className = "", alt = "" }) {

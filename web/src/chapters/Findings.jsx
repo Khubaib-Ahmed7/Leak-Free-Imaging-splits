@@ -18,7 +18,7 @@ export function Findings({ S }) {
   return (
     <Chapter id="findings" n={10} kicker="Result" stage="Brain Tumor MRI, official split" title="What we found"
       lede={`All steps, run on all ${fmt(D.n)} scans of the official split.`}>
-      <div className="three" style={{ gridTemplateColumns: "repeat(4, minmax(0,1fr))" }}>
+      <div className="four">
         <Stat value={F.cross_pairs} label="duplicate pairs crossing train ↔ test" color="var(--leak)" />
         <Stat value={F.test_images_leaked} label={`test scans with a copy in training (${pct(F.test_images_leaked / D.test)} of ${fmt(D.test)})`} />
         <Stat value={W.totals.groups} label={`duplicate groups (${fmt(W.totals.scans_in_groups)} scans involved)`} />
@@ -39,11 +39,11 @@ export function Findings({ S }) {
           <button key={k} className={`chip ${kind === k ? "on" : ""}`} onClick={() => setKind(k)}>{k === "all" ? "all" : KIND[k]}</button>))}</div>}
         caption={<>A random sample of {W.gallery.length} of the {fmt(F.cross_pairs)} leaking pairs. Click to enlarge.</>}
         source="results/E7_brain_mri_contamination_preview.json">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 14 }}>
+        <div className="gallery">
           {gal.map((g, i) => (
             <button key={`${kind}${i}`} onClick={() => setOpen(g)} className="reveal in" style={{ border: "1px solid var(--line)", borderRadius: 12, padding: 8,
               background: "#fff", cursor: "zoom-in", textAlign: "left", animation: `fade .4s ${Math.min(i, 20) * 30}ms both` }}>
-              <div className="pair"><Scan src={g.a} size={104} /><Scan src={g.b} size={104} /></div>
+              <div className="pair"><Scan src={g.a} size={104} alt="training copy" /><Scan src={g.b} size={104} alt="test copy" /></div>
               <div style={{ display: "flex", gap: 4, marginTop: 6, flexWrap: "wrap", alignItems: "center" }}>
                 <Badge split="train" /><Badge split="test" /><span className="tiny muted">{KIND[g.kind]}{g.kind !== "exact" ? `, d = ${g.d}` : ""}</span>
               </div>
@@ -54,10 +54,10 @@ export function Findings({ S }) {
           <button className="btn" onClick={() => setMore((m) => !m)}>{more ? "Show fewer" : `Show all ${galAll.length} sampled pairs`}</button></div>}
       </Figure>
       {open && (
-        <Modal onClose={() => setOpen(null)}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
+        <Modal onClose={() => setOpen(null)} label="Leaking pair, enlarged">
+          <div className="modal-pair">
             {[["train", open.a, open.ida], ["test", open.b, open.idb]].map(([s, src, id]) => (
-              <div key={s} className="cap"><Scan src={src} size={400} style={{ width: "100%", height: "auto", aspectRatio: 1 }} />
+              <div key={s} className="cap"><Scan src={src} size={400} style={{ width: "100%", height: "auto", aspectRatio: 1 }} alt={`${s} copy: ${id}`} />
                 <div style={{ marginTop: 8 }}><Badge split={s} /> <span className="mono small">{id}</span></div></div>
             ))}
           </div>

@@ -17,24 +17,56 @@ It runs on CPU only, needs no more than 8 GB of RAM, and caches every heavy step
 | 4 | Existence test (E1), Kruskal sweep + θ selection (E5), HAM10000 (E6) | todo |
 | 5 | Split algorithms + NP-hardness (E8) | todo |
 | 6 | Dinic separator (E9), Brain MRI contamination (E7) | todo |
-| 7 | Impact (E10), scaling (E11), Streamlit demo | todo |
+| 7 | Impact (E10), scaling (E11) | todo |
 | 8 | Report polish | todo |
 
-## Setup
+## Quick start: the web app
+
+The web app is the main presentation. Its data is already computed and committed under
+`web/public/data/`, so it runs without Python or the dataset. You need Node.js 18 or newer.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
+cd web
+npm install
+npm run dev        # http://localhost:5173   (add ?static to the URL to turn off animations)
+npm run build      # production build in web/dist/
+npm run preview    # serve that build at http://localhost:4173
+```
+
+`web/dist/` uses relative paths, so any static host can serve it, including from a sub-folder
+such as GitHub Pages.
+
+## Setup: the Python pipeline
+
+You only need Python to run the tests, re-run experiments or regenerate the web app's data.
+Use Python 3.12.
+
+**Windows (PowerShell)**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1      # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 pip install -e .
 pytest
 ```
 
-On Linux, install the CPU-only PyTorch wheels first so pip does not pull CUDA:
-`pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu`.
+**macOS / Linux**
 
-All dependencies in `requirements.txt` installed on CPU (macOS arm64), including `faiss-cpu`,
-`hnswlib`, `ortools`, `imagededup` and `cleanlab`.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu   # Linux: avoids CUDA wheels
+pip install -r requirements.txt
+pip install -e .
+pytest
+```
+
+All dependencies in `requirements.txt` install on CPU (tested on macOS arm64 and Windows 11 x64), including `faiss-cpu`,
+`hnswlib`, `ortools`, `imagededup` and `cleanlab`. Torch, FAISS and the other heavy libraries are only needed from
+Milestone 3 on. To run the current tests and scripts you need just `numpy scipy pillow PyYAML pandas
+scikit-image certifi ImageHash matplotlib pytest`, plus `pip install -e .`.
 
 ## Data
 
@@ -52,7 +84,9 @@ python scripts/01_download.py verify                            # re-check recor
 ```
 
 Kaggle token: go to https://www.kaggle.com/settings, open API, and click "Create New Token". Save the file as
-`~/.kaggle/kaggle.json` and run `chmod 600` on it. You can also download the dataset by hand and unzip it into
+`~/.kaggle/kaggle.json` and run `chmod 600` on it (on Windows: `C:\Users\<you>\.kaggle\kaggle.json`, no `chmod`).
+Without a token, `python scripts/01_download.py brain_mri --mirror hf` downloads the same zip from a Hugging Face
+mirror and verifies it. You can also download the dataset by hand and unzip it into
 `data/raw/brain_mri/` (it must contain `Training/` and `Testing/`) or `data/raw/ham10000/`.
 
 | Dataset | Role | Notes |
@@ -70,9 +104,12 @@ Kaggle token: go to https://www.kaggle.com/settings, open API, and click "Create
 | `scripts/01_download.py` | dataset downloads (explicit, size-checked, checksummed) |
 | `scripts/03_hash.py` | cache exact/dHash/pHash/D4 hashes for a dataset; `--verify-imagehash N` |
 | `scripts/08_bench.py e2` | E2 Hamming search benchmark, writes `results/E2_hamming.json` and figures (about 10 min) |
-| `scripts/09_make_demo_bundle.py` | offline demo bundle (uses Brain MRI if downloaded, otherwise synthetic) and `results/E4_hash_levels.json` |
-| `scripts/10_build_story.py` | full-dataset analysis + all data for the web app and the Streamlit story; writes `results/E7_brain_mri_contamination_preview.json` |
+| `scripts/09_hash_levels.py` | E4: planted-copy recall per hash level and radius (uses Brain MRI if downloaded, otherwise synthetic); writes `results/E4_hash_levels.json` |
+| `scripts/10_build_story.py` | full-dataset analysis and all data for the web app (`web/public/data/`); writes `results/E7_brain_mri_contamination_preview.json`. `--dev` is a dry run on synthetic data |
 | `scripts/02,04–07` | added in later milestones |
+
+Scripts write `results/<experiment>.json` (latest) plus a timestamped copy. Back up or commit `results/`
+before re-running a script on different data, because the latest file is overwritten.
 
 ## Web app (the main presentation)
 
@@ -81,11 +118,13 @@ real Brain Tumor MRI dataset. Each stage has prose, an interactive figure, an al
 idea, pseudocode, complexity, guarantee, source file), a proof where relevant, and measured results
 with the file they came from.
 
+To regenerate its data after changing the pipeline (needs the Brain Tumor MRI dataset):
+
 ```bash
-python scripts/10_build_story.py     # computes all data -> web/public/data/story.json (needs the dataset)
-cd web && npm install && npm run dev # http://localhost:5173  (add ?static for no animations)
-npm run build                        # static site in web/dist/
+python scripts/10_build_story.py     # -> web/public/data/story.json, index.json, atlas/, samples/
 ```
+
+It works on desktop and on phones. On narrow screens a chapter picker replaces the sidebar.
 
 **Two pages.** *How it works*: a visual-first walkthrough, with one animated figure and a one-line takeaway per step
 and the technical depth (pseudocode, complexity, proofs, benchmarks) in collapsible "Under the hood" drawers.
@@ -99,18 +138,6 @@ multi-index-hashing playground (flip bits, change m and r), the BK-tree pruning 
 slider over the real sweep, a union-find walkthrough on real duplicate groups, and a PARTITION demo
 (greedy vs exact subset-sum DP).
 
-## Streamlit demo (secondary)
-
-```bash
-python scripts/09_make_demo_bundle.py      # ~15 s, ~24 MB under artifacts/demo_bundle
-streamlit run app/Home.py                  # http://localhost:8501
-```
-
-Pages that work now: Home (runs the implemented pipeline stages), **Find duplicates** (every
-level and search method runs live on the bundle, with a pair gallery and LEAK badges), **Check one image**
-(live pHash + D4 lookup), and **Algorithms & complexity** (measured E2 scaling and proof sketches).
-The other pages say which milestone adds them and show no numbers until then.
-
 ## Tests
 
 ```bash
@@ -118,9 +145,12 @@ pytest              # fast suite (~30 s)
 pytest -m slow      # exhaustive BK-tree checks at 20k codes, r = 3..10 (~4 min)
 ```
 
-## Known platform issue (macOS)
+## Known platform issues
 
-`faiss-cpu` and `torch` each bundle their own OpenMP runtime (`libomp`). When both start in one
+**Windows.** Fixed in the code: peak-memory measurement falls back to the Windows API (there is no `resource`
+module), and scripts switch the console to UTF-8 so symbols such as `≥` and `θ` print.
+
+**macOS.** `faiss-cpu` and `torch` each bundle their own OpenMP runtime (`libomp`). When both start in one
 process, it aborts with "OMP: Error #15". FAISS is only a reference here, so it never runs in a process
 that imported torch. `search/refs.py` raises a clear error instead, and loaders read MedMNIST metadata without
 importing the `medmnist` package, which would import torch. Embedding scripts (Milestone 3) cache arrays to

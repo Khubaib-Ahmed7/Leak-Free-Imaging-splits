@@ -124,13 +124,22 @@ export default function TestPage({ S }) {
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
   const [run, setRun] = useState(0);
+  const [err, setErr] = useState(null);
+  const [indexErr, setIndexErr] = useState(null);
+  const fileInput = useRef(null);
   const samples = S.web.samples;
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/index.json`).then((r) => r.json()).then((x) => setI({
-      ...x, P: x.ph.map(hexToCode), D: x.dh.map(hexToCode), s: Array.from(x.s, (c) => (c === "0" ? "train" : "test")),
-    }));
+    fetch(`${import.meta.env.BASE_URL}data/index.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((x) => setI({
+        ...x, P: x.ph.map(hexToCode), D: x.dh.map(hexToCode), s: Array.from(x.s, (c) => (c === "0" ? "train" : "test")),
+      }))
+      .catch((e) => setIndexErr(String(e.message || e)));
   }, []);
+
+  // object URLs of a batch are freed when the batch is replaced or the page closes
+  useEffect(() => () => batch.forEach((b) => URL.revokeObjectURL(b.url)), [batch]);
 
   useEffect(() => { // shareable links: #/test?sample=3&edit=mirror,rotate
     const q = new URLSearchParams(window.location.hash.split("?")[1] || "");
@@ -140,7 +149,7 @@ export default function TestPage({ S }) {
     decode(`${import.meta.env.BASE_URL}data/${sm.file}`).then((im) => {
       setImg({ ...im, name: sm.id, truth: sm.truth, self: sm.index });
       setEdits((q.get("edit") || "").split(",").filter((e) => EDITS[e]));
-    });
+    }).catch(() => setErr("Could not load that sample image."));
   }, [samples]);
 
   const current = useMemo(() => (img ? edits.reduce((im, e) => ({ ...im, ...EDITS[e](im) }), img) : null), [img, edits]);
@@ -151,20 +160,33 @@ export default function TestPage({ S }) {
   }, [current, I]);
 
   const loadOne = useCallback(async (src, name, truth, self = null) => {
-    setBusy(true);
-    try { const im = await decode(src); setEdits([]); setBatch([]); setImg({ ...im, name, truth, self }); } finally { setBusy(false); }
+    setBusy(true); setErr(null);
+    try {
+      const im = await decode(src);
+      setEdits([]); setBatch([]); setImg({ ...im, name, truth, self });
+    } catch {
+      setErr(`Could not read “${name}” as an image. Try a JPEG or PNG file.`);
+    } finally { setBusy(false); }
   }, []);
   const onFiles = useCallback(async (files) => {
-    const list = [...files].filter((f) => f.type.startsWith("image/"));
-    if (!list.length || !I) return;
+    const all = [...(files || [])];
+    if (!all.length) return;
+    if (!I) { setErr("The fingerprint index is still loading. Try again in a moment."); return; }
+    const list = all.filter((f) => f.type.startsWith("image/"));
+    if (!list.length) { setErr("Those files are not images. Drop JPEG or PNG scans."); return; }
     if (list.length === 1) return loadOne(list[0], list[0].name);
-    setBusy(true);
-    const rows = [];
+    setBusy(true); setErr(null);
+    const rows = [], failed = [];
     for (const f of list) {
-      const im = await decode(f), a = analyse(im, I);
-      rows.push({ name: f.name, a, url: URL.createObjectURL(f) });
+      try {
+        const im = await decode(f), a = analyse(im, I);
+        rows.push({ name: f.name, a, url: URL.createObjectURL(f) });
+      } catch { failed.push(f.name); }
+      await new Promise((r) => setTimeout(r, 0)); // keep the page responsive between images
     }
     setBusy(false); setImg(null); setA(null); setBatch(rows);
+    const skipped = (all.length - list.length) + failed.length;
+    if (skipped) setErr(`${skipped} file(s) skipped because they could not be read as images${failed.length ? `: ${failed.slice(0, 3).join(", ")}${failed.length > 3 ? "…" : ""}` : ""}.`);
   }, [I, loadOne]);
 
   return (
@@ -179,15 +201,17 @@ export default function TestPage({ S }) {
       <div className="tp-grid">
         <section>
           <label className={`drop ${drag ? "on" : ""}`} onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
-            onDrop={(e) => { e.preventDefault(); setDrag(false); onFiles(e.dataTransfer.files); }}>
-            <input type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} hidden />
+            onDrop={(e) => { e.preventDefault(); setDrag(false); onFiles(e.dataTransfer.files); }}
+            tabIndex={0} role="button" aria-label="Choose scans to check"
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.current?.click(); } }}>
+            <input ref={fileInput} type="file" accept="image/*" multiple onChange={(e) => { onFiles(e.target.files); e.target.value = ""; }} hidden />
             <div className="drop-ico">⇪</div>
             <div><b>Drop scans here</b> or click to choose<br /><span className="tiny muted">one image → full analysis · several → batch check</span></div>
           </label>
           <div className="tp-label">Or try a sample from the dataset's test set</div>
           <div className="samples">
             {samples.map((s, i) => (
-              <button key={i} className="sample" onClick={() => loadOne(`${import.meta.env.BASE_URL}data/${s.file}`, s.id, s.truth, s.index)} title={s.id}>
+              <button key={i} className="sample" onClick={() => loadOne(`${import.meta.env.BASE_URL}data/${s.file}`, s.id, s.truth, s.index)} title={s.id} aria-label={`Sample scan ${s.id}`}>
                 {I ? <Thumb idx={s.index} I={I} size={64} /> : <div className="scan" style={{ width: 64, height: 64 }} />}
               </button>
             ))}
@@ -202,8 +226,11 @@ export default function TestPage({ S }) {
               {edits.length > 0 && <div className="tiny muted" style={{ marginTop: 6 }}>applied: {edits.map((e) => EDIT_LABEL[e]).join(" → ")}</div>}
             </>
           )}
-          {!I && <p className="muted small">Loading the fingerprint index…</p>}
-          {busy && <p className="muted small">Fingerprinting…</p>}
+          {!I && !indexErr && <p className="muted small" aria-live="polite">Loading the fingerprint index…</p>}
+          {indexErr && <div className="tp-error" role="alert">The fingerprint index (<code>data/index.json</code>) could not be loaded: {indexErr}.
+            Rebuild it with <code>python scripts/10_build_story.py</code>.</div>}
+          {busy && <p className="muted small" aria-live="polite">Fingerprinting…</p>}
+          {err && <div className="tp-error" role="alert">{err}</div>}
         </section>
 
         <section>
@@ -252,20 +279,20 @@ export default function TestPage({ S }) {
               <div className="verdict near" style={{ marginBottom: 14 }}><div className="v-ico">{batch.filter((b) => b.a.confirmed.length).length}</div>
                 <div><div className="v-t">of {batch.length} images already exist in the dataset</div>
                   <div className="v-s">If these are your test images, the ones marked below would leak against a model trained on this dataset.</div></div></div>
-              <table className="t">
+              <div style={{ overflowX: "auto" }}><table className="t">
                 <thead><tr><th>your image</th><th>best match</th><th style={{ textAlign: "right" }}>bits differ</th><th>where</th><th>verdict</th></tr></thead>
                 <tbody>{batch.map((b, i) => {
                   const c = b.a.confirmed[0], best = b.a.best;
                   return (
                     <tr key={i}>
-                      <td><div style={{ display: "flex", gap: 8, alignItems: "center" }}><img src={b.url} className="scan" style={{ width: 44, height: 44 }} alt="" /><span className="small">{b.name}</span></div></td>
+                      <td><div style={{ display: "flex", gap: 8, alignItems: "center" }}><img src={b.url} className="scan" style={{ width: 44, height: 44, flex: "none" }} alt="" /><span className="small" style={{ wordBreak: "break-all" }}>{b.name}</span></div></td>
                       <td><Thumb idx={best.i} I={I} size={44} /></td>
                       <td className="num">{best.d}</td>
                       <td><span className={`badge b-${I.s[best.i]}`}>{I.s[best.i].toUpperCase()}</span> <span className="tiny muted">{ORIENT[best.g]}</span></td>
                       <td>{c ? <b style={{ color: "var(--leak)" }}>in dataset</b> : <span className="muted">not found</span>}</td>
                     </tr>);
                 })}</tbody>
-              </table>
+              </table></div>
             </div>
           )}
         </section>

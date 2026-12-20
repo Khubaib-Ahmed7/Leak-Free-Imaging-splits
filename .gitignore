@@ -11,9 +11,6 @@ data/raw/*
 artifacts/*
 !artifacts/.gitkeep
 
-# generated (rebuild with scripts/10_build_story.py)
-app/static/story.html
-
 # web app
 web/node_modules/
 web/dist/

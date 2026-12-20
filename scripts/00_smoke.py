@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from leakfree.bench.fit_slope import fit_loglog_slope  # noqa: E402
 from leakfree.bench.timer import measure  # noqa: E402
-from leakfree.config import load_config, save_result, set_global_seed  # noqa: E402
+from leakfree.config import load_config, save_result, set_global_seed, utf8_console  # noqa: E402
 from leakfree.data.planted import plant_duplicates  # noqa: E402
 from leakfree.data.synthetic import make_synthetic  # noqa: E402
 from leakfree.graph.unionfind import UnionFind  # noqa: E402
@@ -48,6 +48,7 @@ def grouping_scaling(sizes: list[int], seed: int, dup_rate: float = 0.01) -> lis
 
 
 def main() -> None:
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5000)
     ap.add_argument("--config", default=None)
