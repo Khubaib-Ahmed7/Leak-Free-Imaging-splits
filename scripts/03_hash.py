@@ -20,7 +20,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from leakfree.bench.timer import measure  # noqa: E402
-from leakfree.config import config_hash, load_config, resolve_path, save_result  # noqa: E402
+from leakfree.config import config_hash, load_config, resolve_path, save_result, utf8_console  # noqa: E402
 from leakfree.data.loaders import DATASET_CHOICES, load_dataset  # noqa: E402
 from leakfree.hashing.bits import hamming  # noqa: E402
 from leakfree.hashing.compute import compute_hashes  # noqa: E402
@@ -59,6 +59,7 @@ def verify_imagehash(ds, n: int, cfg) -> None:
 
 
 def main() -> None:
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=DATASET_CHOICES, default="synthetic")
     ap.add_argument("--n", type=int, default=5000, help="size of the synthetic dataset")

@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from leakfree.bench.fit_slope import fit_loglog_slope  # noqa: E402
 from leakfree.bench.timer import measure  # noqa: E402
 from leakfree.bench.workloads import planted_codes  # noqa: E402
-from leakfree.config import load_config, resolve_path, save_result, set_global_seed  # noqa: E402
+from leakfree.config import load_config, resolve_path, save_result, set_global_seed, utf8_console  # noqa: E402
 from leakfree.search import bktree, hamming_brute, mih, refs  # noqa: E402
 
 # fixed categorical order (validated palette, light mode) — color follows the method
@@ -243,6 +243,7 @@ def run_e2(cfg, quick: bool, budget: float) -> None:
 
 
 def main() -> None:
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("experiment", choices=["e2"])
     ap.add_argument("--config", default=None)
