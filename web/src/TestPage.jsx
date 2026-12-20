@@ -277,7 +277,7 @@ export default function TestPage({ S }) {
           {batch.length > 0 && I && (
             <div className="tp-result">
               <div className="verdict near" style={{ marginBottom: 14 }}><div className="v-ico">{batch.filter((b) => b.a.confirmed.length).length}</div>
-                <div><div className="v-t">of {batch.length} images already exist in the dataset</div>
+                <div><div className="v-t">of {batch.length} {batch.length === 1 ? "image" : "images"} {batch.filter((b) => b.a.confirmed.length).length === 1 ? "already exists" : "already exist"} in the dataset</div>
                   <div className="v-s">If these are your test images, the ones marked below would leak against a model trained on this dataset.</div></div></div>
               <div style={{ overflowX: "auto" }}><table className="t">
                 <thead><tr><th>your image</th><th>best match</th><th style={{ textAlign: "right" }}>bits differ</th><th>where</th><th>verdict</th></tr></thead>

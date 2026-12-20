@@ -23,7 +23,8 @@ It runs on CPU only, needs no more than 8 GB of RAM, and caches every heavy step
 ## Quick start: the web app
 
 The web app is the main presentation. Its data is already computed and committed under
-`web/public/data/`, so it runs without Python or the dataset. You need Node.js 18 or newer.
+`web/public/data/`, so it runs without Python or the dataset. You need Node.js 20.19+ or 22.12+ (required by Vite 7);
+check with `node --version`.
 
 ```bash
 cd web
