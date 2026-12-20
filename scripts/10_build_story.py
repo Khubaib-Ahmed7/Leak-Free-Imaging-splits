@@ -414,6 +414,8 @@ def main() -> None:
     if not args.dev:
         story["web"] = web_extras(ds, H, pairs, dist, kind, splits, lab, comp_sizes, cross_idx,
                                   base_i, oi, R, args, rng, rd, ia[keep], ib[keep], short_id, disp_id)
+        story["web"].update(web_assets(ds, H, pairs, dist, kind, splits, lab, comp_sizes, cross_idx,
+                                       rng, rd, ia[keep], ib[keep], disp_id))
         wp = ROOT / "web" / "public" / "data" / "story.json"
         wp.parent.mkdir(parents=True, exist_ok=True)
         wp.write_text(json.dumps(story, separators=(",", ":")))
@@ -574,6 +576,108 @@ def web_extras(ds, H, pairs, dist, kind, splits, lab, comp_sizes, cross_idx, bas
     out["results"] = res
     out["params"] = {"radius": R, "dhash_radius": args.dhash_radius}
     return out
+
+
+def web_assets(ds, H, pairs, dist, kind, splits, lab, comp_sizes, cross_idx, rng, rd, ra, rb, disp_id) -> dict:
+    """Files for the live test page (fingerprint index, thumbnail atlases, original sample scans)
+    and data for the visual-first figures (leak web, distance examples, cluster graph)."""
+    import shutil
+
+    n = len(ds)
+    ph, dh = H["phash"], H["dhash"]
+    data = ROOT / "web" / "public" / "data"
+    (data / "atlas").mkdir(parents=True, exist_ok=True)
+    (data / "samples").mkdir(parents=True, exist_ok=True)
+
+    # ---- thumbnail atlases: 64-px tiles, 32 × 32 tiles per sheet ----
+    T, C = 64, 32
+    per = C * C
+    files = []
+    for a in range((n + per - 1) // per):
+        sheet = Image.new("L", (C * T, C * T), 0)
+        for j, i in enumerate(range(a * per, min(n, (a + 1) * per))):
+            sheet.paste(Image.fromarray(square(ds.get_image(i), T)), ((j % C) * T, (j // C) * T))
+        name = f"atlas_{a}.jpg"
+        sheet.save(data / "atlas" / name, "JPEG", quality=72, optimize=True)
+        files.append(name)
+    index = {"ph": [f"{int(x):016x}" for x in ph], "dh": [f"{int(x):016x}" for x in dh],
+             "s": "".join("0" if s_ == "train" else "1" for s_ in splits), "c": ds.labels.astype(int).tolist(),
+             "classes": list(ds.class_names), "id": [disp_id(i) for i in range(n)],
+             "atlas": {"tile": T, "cols": C, "per": per, "files": files}}
+    (data / "index.json").write_text(json.dumps(index, separators=(",", ":")))
+
+    # ---- sample scans: original files, byte for byte, with known ground truth ----
+    partner = {}
+    for k in cross_idx:
+        a, b = (int(x) for x in pairs[k])
+        te, tr = (a, b) if splits[a] == "test" else (b, a)
+        partner.setdefault(te, (tr, kind[k]))
+    samples = []
+    for kd, cnt, text in (("exact", 2, "has a pixel-identical copy in TRAIN"), ("near", 2, "has a near-identical copy in TRAIN"),
+                          ("flip", 3, "has a rotated / mirrored copy in TRAIN")):
+        cands = [te for te, (tr, k_) in partner.items() if k_ == kd]
+        for te in rng.choice(cands, min(cnt, len(cands)), replace=False):
+            samples.append((int(te), text, int(partner[int(te)][0])))
+    alone = np.flatnonzero((comp_sizes[lab] == 1) & (splits == "test"))
+    for te in rng.choice(alone, 3, replace=False):
+        samples.append((int(te), "no copy anywhere in the dataset", None))
+    out_s = []
+    for i, truth, tr in samples:
+        src = Path(ds.paths[i])
+        name = f"sample_{i}{src.suffix.lower()}"
+        shutil.copyfile(src, data / "samples" / name)
+        out_s.append({"file": f"samples/{name}", "index": i, "id": disp_id(i), "truth": truth, "copy_of": tr})
+
+    # ---- leak web: train column, test column, real links ----
+    pick = list(rng.choice(cross_idx, 14, replace=False))
+    tr_set, te_set, links = [], [], []
+    for k in pick:
+        a, b = (int(x) for x in pairs[k])
+        tr, te = (a, b) if splits[a] == "train" else (b, a)
+        if tr in tr_set or te in te_set:
+            continue
+        tr_set.append(tr); te_set.append(te); links.append((tr, te, str(kind[k])))
+    clean_tr = np.flatnonzero((comp_sizes[lab] == 1) & (splits == "train"))
+    clean_te = np.flatnonzero((comp_sizes[lab] == 1) & (splits == "test"))
+    tr_all = tr_set + [int(x) for x in rng.choice(clean_tr, 20 - len(tr_set), replace=False)]
+    te_all = te_set + [int(x) for x in rng.choice(clean_te, 20 - len(te_set), replace=False)]
+    rng.shuffle(tr_all); rng.shuffle(te_all)
+    river = {"train": [thumb(ds, i, 72) for i in tr_all], "test": [thumb(ds, i, 72) for i in te_all],
+             "links": [[tr_all.index(a), te_all.index(b), k_] for a, b, k_ in links]}
+
+    # ---- what does a pair at distance d look like? (real random pairs) ----
+    dex = []
+    for d in (0, 2, 4, 6, 8, 10, 12, 16, 20, 26, 32):
+        idx = np.flatnonzero(rd == d)
+        if not len(idx):
+            continue
+        j = int(rng.choice(idx))
+        a, b = int(ra[j]), int(rb[j])
+        dex.append({"d": d, "a": thumb(ds, a, 150), "b": thumb(ds, b, 150), "dh": int(hamming(dh[a], dh[b])),
+                    "sa": splits[a], "sb": splits[b]})
+
+    # ---- cluster graph: real groups of 2–8 scans, leaky ones first ----
+    comps: dict[int, set] = {}
+    for a, b in pairs.tolist():
+        comps.setdefault(int(lab[a]), set()).update((a, b))
+    groups = [sorted(v) for v in comps.values() if 2 <= len(v) <= 8]
+    leaky = [g for g in groups if len(set(splits[g])) > 1]
+    clean = [g for g in groups if len(set(splits[g])) == 1]
+    chosen = [leaky[i] for i in rng.choice(len(leaky), 9, replace=False)] + [clean[i] for i in rng.choice(len(clean), 5, replace=False)]
+    nodes, loc = [], {}
+    for gi, g in enumerate(chosen):
+        for m in g:
+            loc[m] = len(nodes)
+            nodes.append({"img": thumb(ds, m, 56), "split": splits[m], "g": gi})
+    edges = [[loc[a], loc[b]] for a, b in pairs.tolist() if a in loc and b in loc]
+    cluster = {"nodes": nodes, "edges": edges, "leaky": [len(set(splits[g])) > 1 for g in chosen]}
+
+    # ---- duplicate pairs binned onto a G × G grid of the pair matrix (for the search race) ----
+    G = 100
+    cells = sorted({(int(a) * G // n, int(b) * G // n) for a, b in pairs.tolist()})
+
+    return {"samples": out_s, "river": river, "dist_examples": dex, "cluster": cluster,
+            "pair_cells": {"G": G, "cells": [list(c) for c in cells]}}
 
 
 if __name__ == "__main__":
