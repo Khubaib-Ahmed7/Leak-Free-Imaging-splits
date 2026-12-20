@@ -43,6 +43,9 @@ def load_brain_mri(root: str | Path) -> ImageDataset:
     root = Path(root)
     tr, te = _find_dir(root, "Training"), _find_dir(root, "Testing")
     if tr is None or te is None:
+        flat = _find_dir(root, BRAIN_MRI_CLASSES[0])
+        if flat is not None:
+            return _load_brain_mri_flat(root, flat.parent)
         raise FileNotFoundError(
             f"Brain MRI not found under {root}: expected Training/ and Testing/ folders. "
             "Run `python scripts/01_download.py brain_mri`."
@@ -67,6 +70,25 @@ def load_brain_mri(root: str | Path) -> ImageDataset:
         splits=np.array(splits, dtype=object),
         paths=paths,
         meta={"root": str(root), "official_split": True},
+    )
+
+
+def _load_brain_mri_flat(root: Path, base: Path) -> ImageDataset:
+    """Flat layout ``<base>/<class>/{Tr,Te}-*.jpg`` (e.g. the Hugging Face mirror): the official
+    split is recovered from the original filename prefix (Tr- = Training, Te- = Testing)."""
+    ids, labels, splits, paths = [], [], [], []
+    for split, prefix, folder in (("train", "Tr-", "Training"), ("test", "Te-", "Testing")):
+        for k, cls in enumerate(BRAIN_MRI_CLASSES):
+            for p in sorted((base / cls).iterdir()):
+                if p.suffix.lower() in IMAGE_EXTS and p.name.startswith(prefix):
+                    ids.append(f"{folder}/{cls}/{p.name}")
+                    labels.append(k)
+                    splits.append(split)
+                    paths.append(p)
+    return ImageDataset(
+        name="brain_mri", ids=ids, labels=np.array(labels), class_names=list(BRAIN_MRI_CLASSES),
+        splits=np.array(splits, dtype=object), paths=paths,
+        meta={"root": str(root), "official_split": True, "layout": "flat (split from filename prefix)"},
     )
 
 
