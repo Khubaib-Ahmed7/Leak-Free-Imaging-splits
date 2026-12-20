@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from pathlib import Path
 
 import numpy as np
 import streamlit as st
@@ -14,6 +15,19 @@ from leakfree.search.dispatch import find_pairs  # noqa: E402
 
 page_setup("Home")
 b = sidebar()
+
+STORY = Path(__file__).parent / "static" / "story.html"
+if STORY.exists():
+    head_l, head_r = st.columns([4, 1])
+    head_l.markdown("## LeakFree: hidden duplicates in medical image datasets")
+    head_r.link_button("Open full screen ↗", "/app/static/story.html", width="stretch")
+    st.caption("Guided demo on the real Brain Tumor MRI dataset. Use **Next →** or the arrow "
+               "keys. Every image and number is computed by `scripts/10_build_story.py`.")
+    st.iframe(STORY, height=900)  # our own generated file (trusted content)
+    st.divider()
+else:
+    st.info("Build the guided demo with `python scripts/10_build_story.py` (needs the Brain MRI "
+            "dataset: `python scripts/01_download.py brain_mri --mirror hf`).")
 
 st.title("LeakFree")
 st.markdown(
