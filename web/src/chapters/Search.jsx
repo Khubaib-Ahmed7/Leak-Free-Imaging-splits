@@ -3,6 +3,7 @@ import { AlgoCard, Callout, Chapter, Figure, Proof } from "../components/ui.jsx"
 import { HBars, Legend, LineChart } from "../components/charts.jsx";
 import { choose, fmt, layout, pct, secs } from "../lib/algo.js";
 import { useInView } from "../lib/hooks.js";
+import { Deep, PairRace, Takeaway } from "../components/visuals.jsx";
 
 const MC = { brute: "#2a78d6", bktree: "#eb6834", mih_cost: "#1baf7a", mih_pigeonhole: "#eda100", faiss_flat: "#e87ba4", faiss_multihash: "#008300" };
 const ML = { brute: "Brute force", bktree: "BK-tree", mih_cost: "MIH (cost-model m)", mih_pigeonhole: "MIH (m = r + 1)", faiss_flat: "FAISS flat (C++ ref.)", faiss_multihash: "FAISS MultiHash (C++ ref.)" };
@@ -124,8 +125,16 @@ export function Search({ S }) {
   const msw = E?.mih_m_sweep;
   const mok = msw?.rows.filter((r) => r.status === "ok") ?? [];
   return (
-    <Chapter id="search" n={7} kicker="Step 5" stage="Stage 1 · search" title="Finding near-twins without checking every pair"
-      lede="We now know what counts as a duplicate: two codes within r bits. The algorithmic problem is to find all such pairs among n codes much faster than comparing all n² of them.">
+    <Chapter id="search" n={7} kicker="Step 5" stage="fast search" title="Finding the twins without checking every pair"
+      lede={`${fmt(S.dataset.n)} scans means ${fmt(S.dataset.pairs)} pairs, ×8 orientations. Left: check them all. Right: jump straight to the near-twins.`}>
+      <PairRace cells={S.web.pair_cells.cells} G={S.web.pair_cells.G} tBrute={T.brute_d4} tMih={T.mih_d4} n={S.dataset.n} />
+      <Takeaway>Same answer, <span className="g">{(T.brute_d4 / T.mih_d4).toFixed(0)}× faster</span>. On 100,000 fingerprints: 16 s vs half a second.</Takeaway>
+      <Figure n="7.2" title="The shortcut: cut each fingerprint into pieces (click bits to flip them)"
+        caption="If two fingerprints differ in only a few bits, at least one piece must still match exactly (green), and a lookup on that piece finds the twin instantly."
+        source="src/leakfree/search/mih.py">
+        <MihPlayground M={S.mih} />
+      </Figure>
+      <Deep title="Under the hood: three exact search algorithms, the proof and the benchmarks">
       <Figure n="7.1" title="The quadratic wall" caption="All-pairs comparison grows as n²: doubling the dataset quadruples the work. 7,023 scans is still tractable by brute force; a million is not.">
         <Quadratic n0={S.dataset.n} rate={S.web.n_pairs_compared_brute / S.web.timings.brute_d4} />
       </Figure>
@@ -157,11 +166,6 @@ query(q, r):
     for j in 1..m, for mask with popcount ≤ r′:
         C ∪= T_j[piece_j(q) XOR mask]
     return {c ∈ C : H(q, c) ≤ r}       # verify`} />
-      <Figure n="7.2" title="Multi-index hashing playground (real fingerprints from the dataset)"
-        caption="Green pieces are within r′ bits of the stored code's piece, so a table lookup would retrieve the stored scan as a candidate. Every pair within r is guaranteed to have at least one green piece."
-        source="src/leakfree/search/mih.py">
-        <MihPlayground M={S.mih} />
-      </Figure>
       <Proof title="Proof: multi-index hashing never misses a pair (pigeonhole)" open>
         <p>The m pieces partition the 64 bit positions, so H(x, y) = Σⱼ H(xⱼ, yⱼ). Suppose H(x, y) ≤ r but every piece differs in at least
           ⌊r/m⌋ + 1 bits. Then H(x, y) ≥ m(⌊r/m⌋ + 1) &gt; r, a contradiction. So some piece j has H(xⱼ, yⱼ) ≤ ⌊r/m⌋, and the probe of table j with all
@@ -206,6 +210,7 @@ query(q, r):
         <Callout kind="good"><b>On the real dataset:</b> searching all {fmt(S.dataset.n)} fingerprints in all 8 orientations within r = {S.web.params.radius} takes
           <b> {secs(T.mih_d4)}</b> with multi-index hashing vs <b>{secs(T.brute_d4)}</b> by brute force ({(T.brute_d4 / T.mih_d4).toFixed(0)}× faster), with identical results.</Callout>
       </>)}
+      </Deep>
     </Chapter>
   );
 }
