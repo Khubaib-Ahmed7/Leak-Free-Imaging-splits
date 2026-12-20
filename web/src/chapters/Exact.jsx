@@ -3,6 +3,7 @@ import { AlgoCard, Callout, Chapter, Figure, Proof } from "../components/ui.jsx"
 import { LineChart, Legend } from "../components/charts.jsx";
 import { fmt, secs } from "../lib/algo.js";
 import { useInterval, useInView } from "../lib/hooks.js";
+import { Deep, Takeaway } from "../components/visuals.jsx";
 
 // Illustrative keys only (letters stand for 128-bit digests).
 const KEYS = ["C", "A", "F", "B", "A", "D", "C", "E", "B", "G", "A", "D"];
@@ -61,8 +62,13 @@ export function Exact({ S }) {
   const R = S.web.results.m1_smoke?.metrics;
   const rows = R?.grouping_scaling ?? [];
   return (
-    <Chapter id="exact" n={3} kicker="Step 1" stage="Stage 1 · Level 0" title="Exact copies: hash the pixels, not the file"
-      lede="The cheapest check comes first: which scans are pixel-for-pixel identical? It sounds trivial, but done naively it is a quadratic problem.">
+    <Chapter id="exact" n={3} kicker="Step 1" stage="exact copies" title="Identical scans get identical codes"
+      lede="Turn every scan's pixels into a short code. Equal codes drop into the same bucket, so a copy is found the moment it lands.">
+      <Figure n="3.1" title="Codes drop into buckets; two in one bucket = a copy" caption="Letters stand for pixel codes. Switch to “sort” to see the other classic method; both find exactly the same copies.">
+        <GroupingDemo />
+      </Figure>
+      <Takeaway><b>{fmt(S.web.by_kind.exact)}</b> train ↔ test pairs are <b>pixel-identical</b>: the very same file on both sides.</Takeaway>
+      <Deep>
       <div className="prose">
         <p>
           Comparing <b>files</b> does not work: saving the same image twice can produce different bytes (other compression settings,
@@ -73,9 +79,6 @@ export function Exact({ S }) {
         </p>
         <p>The question then becomes the textbook <b>element-distinctness</b> problem: which of n keys are equal? There are two classic answers.</p>
       </div>
-      <Figure n="3.1" title="Grouping equal digests: hashing vs sorting" caption="Hashing drops each key into a bucket addressed by the key itself. Sorting brings equal keys next to each other. Both give exactly the same groups (verified at every size in the benchmark below).">
-        <GroupingDemo />
-      </Figure>
       <div className="two">
         <AlgoCard name="Hash buckets" tags={["hashing", "expected O(n)"]} file="src/leakfree/hashing/exact.py · group_by_hash"
           problem="Group n digests into classes of equal keys."
@@ -101,8 +104,7 @@ return runs of length ≥ 2`} />
           where an algorithm can only compare keys or test polynomial signs. A hash table steps outside that model: it uses the key's bits as a
           <b> memory address</b> (indirect addressing). With a random hash function and a table of size Θ(n), each key collides with O(1) others
           in expectation, so n insertions cost O(n) <i>expected</i>. There is no contradiction: different model, and an expected rather than worst-case bound.</p>
-      </Proof>
-      {R && (
+      </Proof>      {R && (
         <Figure n="3.2" title="Measured: the asymptotically better algorithm is slower here"
           right={<Legend items={[{ label: `hash buckets (slope ${R.grouping_loglog_slopes.hash.slope.toFixed(2)})`, color: "#2a78d6", line: true },
             { label: `sort + scan (slope ${R.grouping_loglog_slopes.sort.slope.toFixed(2)})`, color: "#eb6834", line: true }]} />}
@@ -116,8 +118,7 @@ return runs of length ≥ 2`} />
               { label: "sort + scan", color: "#eb6834", points: rows.map((r) => [r.n, r.sort_s]) }]} />
         </Figure>
       )}
-      <Callout kind="good"><b>Result on the real data:</b> {fmt(S.web.by_kind.exact)} train ↔ test pairs are <b>pixel-identical</b>, so the exact
-        same scan file appears on both sides. This level alone already proves the dataset leaks.</Callout>
+      </Deep>
     </Chapter>
   );
 }
