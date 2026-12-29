@@ -9,9 +9,12 @@ import { Findings, Fix } from "./chapters/Findings.jsx";
 import { Appendix, Roadmap } from "./chapters/Roadmap.jsx";
 import { useActiveSection, useScrollProgress } from "./lib/hooks.js";
 import TestPage from "./TestPage.jsx";
+import DemoPage from "./DemoPage.jsx";
 import { ErrorBoundary } from "./components/ui.jsx";
 
-const routeOf = () => (window.location.hash.startsWith("#/test") ? "test" : "story");
+// "#/demo" is the hidden presenter page: reachable only by its URL, never linked in the navigation.
+const routeOf = () => (window.location.hash.startsWith("#/test") ? "test"
+  : window.location.hash.startsWith("#/demo") ? "demo" : "story");
 
 const TOC = [
   { group: "The problem" },
@@ -53,7 +56,7 @@ export default function App() {
 
   useEffect(() => { // deep links (#chapter) need the content to exist before scrolling
     if (!S) return;
-    if (route === "test") window.scrollTo({ top: 0, behavior: "instant" });
+    if (route === "test" || route === "demo") window.scrollTo({ top: 0, behavior: "instant" });
     else if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   }, [S, route]);
 
@@ -90,7 +93,8 @@ export default function App() {
         <a className="btn gh" href="https://github.com/Khubaib-Ahmed7/Leak-Free-Imaging-splits" target="_blank" rel="noreferrer" style={{ padding: "6px 12px", fontSize: 14 }}>GitHub ↗</a>
         <div className="progress" style={{ width: `${progress * 100}%` }} />
       </header>
-      {route === "test" ? <ErrorBoundary><TestPage S={S} /></ErrorBoundary> : (<>
+      {route === "demo" ? <ErrorBoundary><DemoPage S={S} /></ErrorBoundary>
+        : route === "test" ? <ErrorBoundary><TestPage S={S} /></ErrorBoundary> : (<>
       <div className="mtoc">
         <select aria-label="Jump to chapter" value={active} onChange={(e) => {
           document.getElementById(e.target.value)?.scrollIntoView({ behavior: "smooth" });
