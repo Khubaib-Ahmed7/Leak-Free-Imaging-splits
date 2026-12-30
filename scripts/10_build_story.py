@@ -563,7 +563,8 @@ def web_extras(ds, H, pairs, dist, kind, splits, lab, comp_sizes, cross_idx, bas
             res[name] = {"metrics": r_["metrics"], "timestamp": r_["timestamp_utc"], "config_hash": r_["config_hash"]}
     if "E4_hash_levels" in res:
         for row in res["E4_hash_levels"]["metrics"]["rows"]:
-            row.pop("per_family", None) if row["r"] not in (4,) else None
+            if row["r"] != 4 and row["level"] != "exact":  # keep the radius-4 rows and the exact-hash baseline
+                row.pop("per_family", None)
     out["results"] = res
     out["params"] = {"radius": R, "dhash_radius": args.dhash_radius}
     return out
