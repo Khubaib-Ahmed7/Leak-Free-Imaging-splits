@@ -3,6 +3,8 @@
  * from the same data files as the rest of the site, so the script can never disagree with it. */
 import { useEffect, useMemo, useState } from "react";
 import { fmt, pct, secs } from "./lib/algo.js";
+import { Algorithms, ResultsBoard, WhatWeDid } from "./ResultsBoard.jsx";
+import { slope } from "./components/resultcharts.jsx";
 
 const KEY = "leakfree-demo-done";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
@@ -30,6 +32,10 @@ function numbers(S) {
     cand4: fmt(r4.d4_candidates ?? 0), conf4: fmt(r4.confirmed ?? 0), cand12: fmt(r12.d4_candidates ?? 0), conf12: fmt(r12.confirmed ?? 0),
     r: W.params.radius, rd: W.params.dhash_radius,
     ih: W.results.hash_vs_imagehash?.metrics.phash.identical ?? 200,
+    ...(() => { // measured growth exponents (log-log slope for n >= 5,000) of the E2 benchmark
+      const k = (m) => slope((E?.vs_n.rows ?? []).filter((r) => r.method === m && r.n >= 5000 && r.time_s).map((r) => ({ x: r.n, y: r.time_s }))).toFixed(1);
+      return { slBrute: k("brute"), slMih: k("mih_cost") };
+    })(),
   };
 }
 
@@ -138,7 +144,18 @@ function sections(N) {
       ],
     },
     {
-      id: "live", t: "Live demo: test an image", time: "10:00 – 11:15", open: "#/test?sample=0",
+      id: "charts", t: "Results and comparisons (charts)", time: "10:00 – 12:00", open: "#/results",
+      show: ["Open the results page (hidden, #/results). Scroll figure by figure; hover a bar to show exact values.",
+        "Detailed lines for every figure are in the 'Results and comparisons' part further down this page."],
+      say: [
+        `Now the numbers behind it. First, Figures R1 and R2: ${N.leakedPct} of the test scans have a copy in training, and ${N.flipPct} of the leaking pairs are rotated or mirrored, which a simple file hash can never find.`,
+        `Figure R3 scores each method on copies we planted ourselves, so we know the right answer: the exact hash finds only identical files, pHash adds re-saves and resizing, and the eight orientations add every mirror and rotation.`,
+        `Figures R6 to R8 are the time-complexity comparison. Brute force grows like n squared. The BK-tree is exact but even slower here. Multi-index hashing is ${N.speedup} faster than brute force on the real data and about 30 times faster at ${N.nmax} codes, and every method returns exactly the same pairs.`,
+        `Figure R10 is a lesson in big-O: the O(n) hash table lost to the O(n log n) sort, because of constant factors. And Figure R11 shows our matches are real: candidates explode with the radius, confirmed copies level off.`,
+      ],
+    },
+    {
+      id: "live", t: "Live demo: test an image", time: "12:00 – 13:15", open: "#/test?sample=0",
       show: ["Open the test page. Click a sample (or use the link: it loads one).",
         "Click 'Mirror', then 'Darker'. Show the verdict stays 'Already in the dataset'.",
         "If you have time: click one of the last three samples (scans with no copy) to show the 'no copy' verdict."],
@@ -149,7 +166,7 @@ function sections(N) {
       ],
     },
     {
-      id: "close", t: "The fix, next steps, and closing", time: "11:15 – 12:00", open: "#fix",
+      id: "close", t: "The fix, next steps, and closing", time: "13:15 – 14:00", open: "#fix",
       show: ["Chapter 11: click 'Quick guess' then 'Exact search' on the balance scale."],
       say: [
         `The fix is to put every group entirely in train or entirely in test, while keeping the split sizes balanced. That is the PARTITION problem, which is NP-complete. Greedy can leave the scale tipped; the exact dynamic program balances it, but only scales to small cases. The split solvers, a max-flow separator for giant groups, and measuring the accuracy inflation are our next milestones.`,
@@ -186,6 +203,8 @@ function questions(N) {
       ["What does your method miss?", `Crops and small tilts: a 10% crop moves pHash by about 18 bits and a 25% crop by 24, far outside the radius. Those need neural embeddings with locality-sensitive hashing, which is our next milestone.`],
       ["How long does the whole pipeline take?", `Hashing dominates: about ${N.hashImg} per image, ${N.hashAll} for all scans, and it is cached. After that, the search takes ${N.mih}, exact grouping ${N.exactT} and union-find ${N.uf}.`],
       ["How do you know your code is correct?", `147 automated tests. Every search method returns exactly the brute-force pair set for radius 0 to 10 on 20,000 codes; union-find is checked against BFS; our pHash and dHash are bit-identical to the imagehash library; and the browser version matches the Python fingerprints bit for bit.`],
+      ["Your multi-index hashing line is not flat. Isn't it still quadratic?", `Its total work is n queries times (table probes + candidates). The probes per query are constant, but the chance candidates per query grow with n, roughly n divided by 2 to the piece length, so the total is n² over a huge constant. That is why its measured slope is about ${N.slMih} instead of brute force's ${N.slBrute}, and why it is ${N.speedup} faster on the real data.`],
+      ["Why do you measure growth with a log-log slope?", `If time is c·n^k, then log(time) = log c + k·log n, so the slope of the line on a log-log plot is the exponent k. Brute force comes out at ${N.slBrute}, close to the 2 of Θ(n²); the hash-table grouping comes out near 1.`],
       ["What would happen with a million images?", `Brute force grows quadratically, roughly 100 times the 100,000-code time, so tens of minutes. Multi-index hashing grows much more slowly, because almost every pair is never touched.`],
     ]},
     { g: "The split and next steps", items: [
@@ -216,7 +235,7 @@ export default function DemoPage({ S }) {
       <header className="demo-head">
         <div className="kicker">Presenter notes · not linked from the site</div>
         <h2>Demo script</h2>
-        <p className="lede short">About 12 minutes. Keep this page on your laptop and open each part of the site in a new tab with the
+        <p className="lede short">About 14 minutes. Keep this page on your laptop and open each part of the site in a new tab with the
           <b> Open ↗</b> buttons. Read the grey boxes out loud; do what the bullet points say.</p>
         <div className="demo-progress"><div style={{ width: `${(100 * nDone) / secs_.length}%` }} /></div>
         <div className="tiny muted">{nDone} of {secs_.length} sections done ·{" "}
@@ -241,7 +260,9 @@ export default function DemoPage({ S }) {
           <a key={s.id} href={`#/demo`} onClick={(e) => { e.preventDefault(); document.getElementById(`d-${s.id}`)?.scrollIntoView({ behavior: "smooth" }); }}
             className={done[s.id] ? "done" : ""}><span>{i + 1}</span>{s.t}</a>
         ))}
-        <a href="#/demo" onClick={(e) => { e.preventDefault(); document.getElementById("d-qa")?.scrollIntoView({ behavior: "smooth" }); }}><span>?</span>Questions</a>
+        {[["d-results", "R", "Charts + what to say"], ["d-qa", "?", "Questions"], ["d-did", "✓", "What we did"], ["d-algos", "A", "Algorithms explained"]].map(([id, k, t]) => (
+          <a key={id} href="#/demo" onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }}><span>{k}</span>{t}</a>
+        ))}
       </nav>
 
       {secs_.map((s, i) => (
@@ -257,6 +278,15 @@ export default function DemoPage({ S }) {
         </section>
       ))}
 
+      <section id="d-results" className="demo-card">
+        <div className="demo-row">
+          <div style={{ flex: 1 }}><h3>Results and comparisons, with what to say</h3>
+            <div className="tiny muted">The same charts as the hidden results page. Show that page to the audience; read the green boxes.</div></div>
+          <a className="btn" href={`${base}#/results`} target="_blank" rel="noreferrer">Open for audience ↗</a>
+        </div>
+        <ResultsBoard S={S} notes />
+      </section>
+
       <section id="d-qa" className="demo-card">
         <h3>Likely questions, and what to answer</h3>
         <p className="small muted">Answer in one or two sentences, then offer to show it on the site.</p>
@@ -268,6 +298,18 @@ export default function DemoPage({ S }) {
             ))}
           </div>
         ))}
+      </section>
+
+      <section id="d-did" className="demo-card">
+        <h3>What we did</h3>
+        <p className="small muted">If asked "what is your contribution?", read the left column.</p>
+        <WhatWeDid S={S} />
+      </section>
+
+      <section id="d-algos" className="demo-card">
+        <h3>Every algorithm, in plain words</h3>
+        <p className="small muted">For you: what each one does, an everyday comparison, the steps, and its cost.</p>
+        <Algorithms S={S} />
       </section>
 
       <section className="demo-card">
